@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "useref-and-dom-access",
+  "title": "useRef and DOM Access",
+  "slug": "useref-and-dom-access-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Escape Hatch for Mutable Values and DOM Nodes" } },
+    { "type": "paragraph", "data": { "text": "useRef returns a mutable { current } object that survives across renders without triggering re-renders when changed. Use it for DOM focus/scroll control, timer IDs, or storing the previous value." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "focus-input.jsx",
+        "code": "const inputRef = useRef(null);\nreturn (\n  <>\n    <input ref={inputRef} />\n    <button onClick={() => inputRef.current?.focus()}>Focus</button>\n  </>\n);"
+      }
+    }
+  ]
+}

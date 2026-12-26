@@ -1,0 +1,34 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "execution-context-and-hoisting",
+  "title": "Execution Context and Hoisting",
+  "slug": "execution-context-and-hoisting-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Two Phases of Execution Context" } },
+    { "type": "paragraph", "data": { "text": "Every time JavaScript runs a script or invokes a function, the engine creates an Execution Context in two phases: a Creation Phase (allocates memory for declarations) and an Execution Phase (evaluates code line by line)." } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Declaration", "Creation Phase", "Callable/Readable Before Line?"],
+        "rows": [
+          ["function foo() {}", "Full function stored in memory", "Yes"],
+          ["var a = 1", "Initialized to undefined", "Yes (returns undefined)"],
+          ["let b = 2 / const c = 3", "Un-initialized (TDZ)", "No (ReferenceError)"],
+          ["const fn = () => {}", "Un-initialized (TDZ)", "No (ReferenceError)"]
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "hoisting.js",
+        "code": "console.log(greet()); // 'Hi!'\nconsole.log(x);       // undefined\n\nfunction greet() {\n  return 'Hi!';\n}\nvar x = 42;\n\n// console.log(y); // ReferenceError: Cannot access 'y' before initialization\nlet y = 99;"
+      }
+    },
+    { "type": "callout", "data": { "variant": "info", "title": "Interview Tip", "text": "Hoisting is not the engine physically moving code upward — it is memory allocation happening during the creation phase before line-by-line execution begins." } }
+  ]
+}

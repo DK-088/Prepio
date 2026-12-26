@@ -1,0 +1,22 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "closures-and-lexical-environment",
+  "title": "Closures and Lexical Environment",
+  "slug": "closures-and-lexical-environment-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "What Makes a Closure" } },
+    { "type": "paragraph", "data": { "text": "A closure is created whenever a function retains access to variables from its enclosing lexical scope even after the outer function has finished executing. Closures power data privacy, factory functions, memoization, and React hooks." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "counter.js",
+        "code": "function createCounter(initial = 0) {\n  let count = initial;\n  return {\n    increment: () => ++count,\n    decrement: () => --count,\n    value: () => count,\n  };\n}\n\nconst counter = createCounter(10);\nconsole.log(counter.increment()); // 11\nconsole.log(counter.value());     // 11"
+      }
+    },
+    { "type": "callout", "data": { "variant": "warning", "title": "Stale Closure Trap", "text": "Closures capture live references, not copied snapshots — and in UI frameworks like React, an old callback created on an earlier render still sees that render's values." } }
+  ]
+}

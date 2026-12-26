@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "useeffect-and-cleanup",
+  "title": "useEffect and Cleanup",
+  "slug": "useeffect-and-cleanup-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Synchronizing With External Systems" } },
+    { "type": "paragraph", "data": { "text": "Use useEffect only to synchronize with external systems (network requests, timers, subscriptions, DOM APIs). Return a cleanup function to cancel pending work before the next effect run and on unmount." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "effect-cleanup.jsx",
+        "code": "useEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/topics/${topicId}`, { signal: controller.signal })\n    .then((r) => r.json())\n    .then(setTopic)\n    .catch((err) => {\n      if (err.name !== 'AbortError') setError(err);\n    });\n  return () => controller.abort();\n}, [topicId]);"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "jsx-and-virtual-dom",
+  "title": "JSX and the Virtual DOM",
+  "slug": "jsx-and-virtual-dom-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "From JSX to Real DOM" } },
+    { "type": "paragraph", "data": { "text": "JSX is syntactic sugar that compiles into lightweight JavaScript element objects describing what the UI should look like. During reconciliation, React compares the previous and next element trees and commits only the minimal changes to the browser DOM." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "jsx-compile.jsx",
+        "code": "// JSX you write:\nconst card = <h2 className=\"title\">Hello Prepio</h2>;\n\n// Compiles conceptually to:\n// jsx('h2', { className: 'title', children: 'Hello Prepio' })"
+      }
+    }
+  ]
+}

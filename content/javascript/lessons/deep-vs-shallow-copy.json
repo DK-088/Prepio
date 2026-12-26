@@ -1,0 +1,32 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "deep-vs-shallow-copy",
+  "title": "Deep vs Shallow Copy",
+  "slug": "deep-vs-shallow-copy-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Shallow Copy vs Deep Copy" } },
+    { "type": "paragraph", "data": { "text": "Shallow copies ({ ...obj }, Object.assign, arr.slice) duplicate only the top level — nested objects and arrays still share references. Deep copies duplicate every nested level independently." } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Method", "Depth", "Handles Dates/Maps/Sets", "Handles Functions"],
+        "rows": [
+          ["{ ...obj } / Object.assign", "Shallow", "Shared ref", "Yes"],
+          ["JSON.parse(JSON.stringify(x))", "Deep", "No (converts/drops)", "No"],
+          ["structuredClone(x)", "Deep", "Yes", "No (throws)"]
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "copy.js",
+        "code": "const user = { name: 'Kiran', prefs: { theme: 'dark' } };\nconst deep = structuredClone(user);\ndeep.prefs.theme = 'light';\nconsole.log(user.prefs.theme); // 'dark'"
+      }
+    }
+  ]
+}

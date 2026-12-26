@@ -1,0 +1,22 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "controlled-vs-uncontrolled-forms",
+  "title": "Controlled vs Uncontrolled Forms",
+  "slug": "controlled-vs-uncontrolled-forms-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Choosing the Right Form Strategy" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Approach", "Source of Truth", "Best For"],
+        "rows": [
+          ["Controlled", "React state (value + onChange)", "Instant validation, disabled submit, dynamic formatting"],
+          ["Uncontrolled", "DOM node (ref / FormData)", "Simple submit-only forms with minimal re-renders"]
+        ]
+      }
+    }
+  ]
+}

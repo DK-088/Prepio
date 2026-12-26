@@ -1,0 +1,14 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "re-rendering-rules",
+  "title": "React Re-rendering Rules",
+  "slug": "re-rendering-rules-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "What Actually Triggers a Re-render" } },
+    { "type": "paragraph", "data": { "text": "A component re-renders when its own state changes, a context it consumes changes, or its parent re-renders. Remember: rendering is just calling your component function to compute Virtual DOM; React only touches the real DOM where output changed." } },
+    { "type": "callout", "data": { "variant": "info", "title": "Optimize Smartly", "text": "First try pushing state down into smaller components or lifting JSX via children before reaching for memoization." } }
+  ]
+}

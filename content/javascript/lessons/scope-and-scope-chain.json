@@ -1,0 +1,22 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "scope-and-scope-chain",
+  "title": "Scope and Scope Chain",
+  "slug": "scope-and-scope-chain-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Lexical Scoping" } },
+    { "type": "paragraph", "data": { "text": "JavaScript uses lexical (static) scope: a variable's accessibility is determined by where it is written in the source code, not where a function is called. When resolving a variable, the engine walks outward through the Scope Chain until it finds a match or reaches the global scope." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "scope-chain.js",
+        "code": "const globalVal = 'global';\n\nfunction outer() {\n  const outerVal = 'outer';\n  function inner() {\n    const innerVal = 'inner';\n    console.log(innerVal, outerVal, globalVal);\n  }\n  inner();\n}\n\nouter(); // 'inner' 'outer' 'global'"
+      }
+    },
+    { "type": "callout", "data": { "variant": "warning", "title": "Shadowing Pitfall", "text": "Declaring a variable with the same name in an inner scope shadows the outer variable. That often causes subtle bugs when reviewing long functions." } }
+  ]
+}

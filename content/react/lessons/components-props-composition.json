@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "components-props-composition",
+  "title": "Components, Props and Composition",
+  "slug": "components-props-composition-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Pure Components and Unidirectional Data" } },
+    { "type": "paragraph", "data": { "text": "Props are read-only inputs flowing downward from parent to child. Prefer passing JSX via the children prop (composition) instead of threading many configuration props through intermediate wrappers." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "composition.jsx",
+        "code": "function Card({ title, children }) {\n  return (\n    <section className=\"card\">\n      <h3>{title}</h3>\n      {children}\n    </section>\n  );\n}"
+      }
+    }
+  ]
+}

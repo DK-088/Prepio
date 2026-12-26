@@ -1,0 +1,16 @@
+[
+  { "learningPathSlug": "dsa", "title": "Programming and Complexity Fundamentals", "slug": "complexity-fundamentals", "description": "Learn how to analyze runtime and memory growth using Big O notation and recursion basics.", "sequence": 1, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Arrays", "slug": "arrays", "description": "Core array operations, two pointers, sliding window, and prefix sum techniques.", "sequence": 2, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Strings", "slug": "strings", "description": "String manipulation, frequency counting, and pattern techniques.", "sequence": 3, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Searching and Sorting", "slug": "searching-and-sorting", "description": "Linear search, binary search, elementary sorts, merge sort, and quick sort.", "sequence": 4, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Hashing", "slug": "hashing", "description": "Fast O(1) average lookup patterns with HashMap and HashSet.", "sequence": 5, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Linked Lists", "slug": "linked-lists", "description": "Pointer manipulation, reversal, cycle detection, and merged lists.", "sequence": 6, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Stacks and Queues", "slug": "stacks-and-queues", "description": "LIFO/FIFO structures, monotonic stacks, and queue-based simulations.", "sequence": 7, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Recursion and Backtracking", "slug": "recursion-and-backtracking", "description": "Decision trees, pruning, permutations, subsets, and constraint search.", "sequence": 8, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Trees and Binary Search Trees", "slug": "trees-and-bst", "description": "DFS/BFS traversals, tree recursion patterns, and BST invariants.", "sequence": 9, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Heaps and Priority Queues", "slug": "heaps-and-priority-queues", "description": "Top-K patterns, heapify operations, and scheduling with priority queues.", "sequence": 10, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Graphs", "slug": "graphs", "description": "Representations, traversals, topological sort, and shortest path fundamentals.", "sequence": 11, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Greedy Algorithms", "slug": "greedy-algorithms", "description": "Local-optimum proof patterns, intervals, and scheduling problems.", "sequence": 12, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Dynamic Programming", "slug": "dynamic-programming", "description": "Memoization, tabulation, knapsack, and subsequence state design.", "sequence": 13, "status": "published" },
+  { "learningPathSlug": "dsa", "title": "Advanced Data Structures and Algorithms", "slug": "advanced-dsa", "description": "Tries, Union-Find (DSU), segment trees, and bit manipulation essentials.", "sequence": 14, "status": "published" }
+]

@@ -1,0 +1,8 @@
+[
+  { "learningPathSlug": "react", "title": "React Foundations", "slug": "react-foundations", "description": "JSX, Virtual DOM reconciliation, component composition, props, lists, and keys.", "sequence": 1, "status": "published" },
+  { "learningPathSlug": "react", "title": "Core Hooks", "slug": "core-hooks", "description": "State batching with useState, side-effect cleanup with useEffect, and refs with useRef.", "sequence": 2, "status": "published" },
+  { "learningPathSlug": "react", "title": "State Architecture", "slug": "state-architecture", "description": "Lifting state, derived state, predictable reducers with useReducer, and Context API.", "sequence": 3, "status": "published" },
+  { "learningPathSlug": "react", "title": "Performance and Memoization", "slug": "performance-and-memoization", "description": "Re-render mechanics, React.memo, useMemo, useCallback, and lazy code splitting.", "sequence": 4, "status": "published" },
+  { "learningPathSlug": "react", "title": "Forms, Data and Patterns", "slug": "forms-and-patterns", "description": "Controlled vs uncontrolled forms and extracting reusable custom hooks.", "sequence": 5, "status": "published" },
+  { "learningPathSlug": "react", "title": "Resilience and Production", "slug": "resilience-and-production", "description": "Error Boundaries, Suspense fallbacks, and accessible production UX patterns.", "sequence": 6, "status": "published" }
+]

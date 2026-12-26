@@ -1,0 +1,22 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "prototypal-inheritance",
+  "title": "Prototypal Inheritance",
+  "slug": "prototypal-inheritance-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Walking the Prototype Chain" } },
+    { "type": "paragraph", "data": { "text": "Every JavaScript object has an internal [[Prototype]] link. When you read a property missing from the object itself, the engine follows [[Prototype]] links upward until it locates the property or hits null." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "prototype.js",
+        "code": "const animal = {\n  speak() { return `${this.name} makes a sound`; },\n};\n\nconst dog = Object.create(animal);\ndog.name = 'Rex';\nconsole.log(dog.speak()); // 'Rex makes a sound'\nconsole.log(Object.getPrototypeOf(dog) === animal); // true"
+      }
+    },
+    { "type": "callout", "data": { "variant": "warning", "title": "Never Mutate Built-ins", "text": "Avoid adding methods to Object.prototype or Array.prototype in shared apps — it can break for..in loops and collide with future JS specs." } }
+  ]
+}

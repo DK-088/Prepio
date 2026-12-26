@@ -1,0 +1,32 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "promises-and-combinators",
+  "title": "Promises and Combinators",
+  "slug": "promises-and-combinators-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Choosing the Right Combinator" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Combinator", "Resolves When", "Rejects When"],
+        "rows": [
+          ["Promise.all", "All promises fulfill", "First promise rejects"],
+          ["Promise.allSettled", "All promises settle", "Never"],
+          ["Promise.race", "First promise settles (win/fail)", "First settled rejects"],
+          ["Promise.any", "First promise fulfills", "All promises reject"]
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "combinators.js",
+        "code": "const results = await Promise.allSettled([\n  Promise.resolve('user ok'),\n  Promise.reject(new Error('analytics down')),\n]);\nconsole.log(results.map((r) => r.status)); // ['fulfilled', 'rejected']"
+      }
+    }
+  ]
+}

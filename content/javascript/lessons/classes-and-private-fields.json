@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "classes-and-private-fields",
+  "title": "ES Classes and Private Fields",
+  "slug": "classes-and-private-fields-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Modern Class Syntax Over Prototypes" } },
+    { "type": "paragraph", "data": { "text": "ES classes provide clean syntax for constructor functions, prototype methods, inheritance via extends/super, static helpers, and true runtime privacy using #private fields." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "bank-account.js",
+        "code": "class BankAccount {\n  #balance = 0;\n\n  constructor(initial) {\n    this.#balance = initial;\n  }\n  deposit(amount) {\n    if (amount > 0) this.#balance += amount;\n  }\n  get balance() {\n    return this.#balance;\n  }\n}\n\nconst acct = new BankAccount(100);\nacct.deposit(50);\nconsole.log(acct.balance); // 150"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "debounce-and-throttle",
+  "title": "Debounce and Throttle",
+  "slug": "debounce-and-throttle-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Controlling High-Frequency Events" } },
+    { "type": "paragraph", "data": { "text": "Debouncing delays execution until the event stops firing for a given wait time (ideal for search inputs). Throttling guarantees execution at most once per interval (ideal for scroll and resize listeners)." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "debounce-throttle.js",
+        "code": "function debounce(fn, delay) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}\n\nfunction throttle(fn, limit) {\n  let waiting = false;\n  return (...args) => {\n    if (waiting) return;\n    fn(...args);\n    waiting = true;\n    setTimeout(() => { waiting = false; }, limit);\n  };\n}"
+      }
+    }
+  ]
+}

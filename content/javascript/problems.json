@@ -1,0 +1,173 @@
+[
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "higher-order-functions-and-currying",
+    "title": "Flatten Nested Array",
+    "slug": "js-flatten-nested-array",
+    "statement": "Given a JSON array that may contain nested arrays of integers, print the flattened array as a JSON string.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["Maximum nesting depth <= 50", "Total elements <= 10^4"],
+    "examples": [
+      { "input": "[1,[2,[3,4]],5]", "output": "[1,2,3,4,5]" },
+      { "input": "[[],[1],[[2]]]", "output": "[1,2]" }
+    ],
+    "hints": [{ "order": 1, "content": "Recurse when Array.isArray(item) is true, or use an explicit stack." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst arr = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nfunction flatten(input) {\n  // Return flattened array\n}\nconsole.log(JSON.stringify(flatten(arr)));" }],
+    "editorial": { "explanation": "Recursively push non-array items into a shared result array in O(n) time.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst arr = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nfunction flatten(input, out = []) {\n  for (const item of input) {\n    if (Array.isArray(item)) flatten(item, out);\n    else out.push(item);\n  }\n  return out;\n}\nconsole.log(JSON.stringify(flatten(arr)));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "[1,[2,[3,4]],5]", "expectedOutput": "[1,2,3,4,5]", "isHidden": false },
+      { "id": "t2", "input": "[[],[1],[[2]]]", "expectedOutput": "[1,2]", "isHidden": false },
+      { "id": "t3", "input": "[10,[20,[30,[40]]]]", "expectedOutput": "[10,20,30,40]", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "higher-order-functions-and-currying",
+    "title": "Array Chunk",
+    "slug": "js-array-chunk",
+    "statement": "Line 1 contains a JSON array. Line 2 contains a positive integer size. Print the array split into chunks of length size as compact JSON.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= size <= 10^4", "0 <= arr.length <= 10^4"],
+    "examples": [
+      { "input": "[1,2,3,4,5]\n2", "output": "[[1,2],[3,4],[5]]" }
+    ],
+    "hints": [{ "order": 1, "content": "Loop with step i += size and push arr.slice(i, i + size)." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst arr = JSON.parse(lines[0]);\nconst size = Number(lines[1]);\n// Print chunked JSON array\n" }],
+    "editorial": { "explanation": "Advance an index by size and slice each segment in O(n) time.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst arr = JSON.parse(lines[0]);\nconst size = Number(lines[1]);\nconst out = [];\nfor (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));\nconsole.log(JSON.stringify(out));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "[1,2,3,4,5]\n2", "expectedOutput": "[[1,2],[3,4],[5]]", "isHidden": false },
+      { "id": "t2", "input": "[1,2,3]\n5", "expectedOutput": "[[1,2,3]]", "isHidden": true },
+      { "id": "t3", "input": "[]\n2", "expectedOutput": "[]", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "closures-and-lexical-environment",
+    "title": "Count Character Frequency",
+    "slug": "js-count-char-frequency",
+    "statement": "Given a lowercase string on stdin, print a JSON object with each unique character's count ordered alphabetically by character key.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= s.length <= 10^5"],
+    "examples": [
+      { "input": "banana", "output": "{\"a\":3,\"b\":1,\"n\":2}" }
+    ],
+    "hints": [{ "order": 1, "content": "Count in a Map/object, then sort keys before constructing the output object." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Print sorted frequency JSON\n" }],
+    "editorial": { "explanation": "Count occurrences in O(n), then insert keys in sorted order for deterministic JSON output.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\nconst map = {};\nfor (const ch of s) map[ch] = (map[ch] || 0) + 1;\nconst sorted = {};\nfor (const k of Object.keys(map).sort()) sorted[k] = map[k];\nconsole.log(JSON.stringify(sorted));", "timeComplexity": "O(n + k log k)", "spaceComplexity": "O(k)" }] },
+    "testCases": [
+      { "id": "t1", "input": "banana", "expectedOutput": "{\"a\":3,\"b\":1,\"n\":2}", "isHidden": false },
+      { "id": "t2", "input": "prepio", "expectedOutput": "{\"e\":1,\"i\":1,\"o\":1,\"p\":2,\"r\":1}", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "deep-vs-shallow-copy",
+    "title": "Remove Falsy Values",
+    "slug": "js-remove-falsy-values",
+    "statement": "Given a JSON array, remove all falsy values (false, 0, \"\", null) and print the resulting array as compact JSON.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["0 <= arr.length <= 10^4"],
+    "examples": [
+      { "input": "[0,1,false,2,\"\",3,null]", "output": "[1,2,3]" }
+    ],
+    "hints": [{ "order": 1, "content": "arr.filter(Boolean) removes every JavaScript falsy value." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst arr = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconsole.log(JSON.stringify(arr.filter(Boolean)));" }],
+    "editorial": { "explanation": "Pass the Boolean constructor as a predicate to filter in O(n) time.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst arr = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconsole.log(JSON.stringify(arr.filter(Boolean)));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "[0,1,false,2,\"\",3,null]", "expectedOutput": "[1,2,3]", "isHidden": false },
+      { "id": "t2", "input": "[false,0,null,\"\"]", "expectedOutput": "[]", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "higher-order-functions-and-currying",
+    "title": "Group By Key",
+    "slug": "js-group-by-key",
+    "statement": "Line 1 is a JSON array of objects. Line 2 is a property name. Group objects by that property value and print the result as compact JSON.",
+    "difficulty": "medium",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["0 <= arr.length <= 10^4"],
+    "examples": [
+      { "input": "[{\"type\":\"a\",\"v\":1},{\"type\":\"b\",\"v\":2},{\"type\":\"a\",\"v\":3}]\ntype", "output": "{\"a\":[{\"type\":\"a\",\"v\":1},{\"type\":\"a\",\"v\":3}],\"b\":[{\"type\":\"b\",\"v\":2}]}" }
+    ],
+    "hints": [{ "order": 1, "content": "Use reduce or a for..of loop initializing each bucket array when absent." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst items = JSON.parse(lines[0]);\nconst key = lines[1].trim();\n// Print grouped object JSON\n" }],
+    "editorial": { "explanation": "Accumulate items into buckets keyed by item[key] in a single O(n) pass.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst items = JSON.parse(lines[0]);\nconst key = lines[1].trim();\nconst grouped = {};\nfor (const item of items) {\n  const group = String(item[key]);\n  if (!Object.prototype.hasOwnProperty.call(grouped, group)) grouped[group] = [];\n  grouped[group].push(item);\n}\nconsole.log(JSON.stringify(grouped));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "[{\"type\":\"a\",\"v\":1},{\"type\":\"b\",\"v\":2},{\"type\":\"a\",\"v\":3}]\ntype", "expectedOutput": "{\"a\":[{\"type\":\"a\",\"v\":1},{\"type\":\"a\",\"v\":3}],\"b\":[{\"type\":\"b\",\"v\":2}]}", "isHidden": false },
+      { "id": "t2", "input": "[{\"role\":\"dev\",\"id\":1},{\"role\":\"qa\",\"id\":2}]\nrole", "expectedOutput": "{\"dev\":[{\"role\":\"dev\",\"id\":1}],\"qa\":[{\"role\":\"qa\",\"id\":2}]}", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "deep-vs-shallow-copy",
+    "title": "Deep Clone Check",
+    "slug": "js-deep-clone-check",
+    "statement": "Given a nested JSON object, deep clone it, change clone.user.name to \"Updated\", and print original.user.name and clone.user.name separated by a space.",
+    "difficulty": "medium",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["Input always has a string at user.name"],
+    "examples": [
+      { "input": "{\"user\":{\"name\":\"Alice\",\"tags\":[\"js\"]}}", "output": "Alice Updated" }
+    ],
+    "hints": [{ "order": 1, "content": "Shallow spread {...obj} shares obj.user; clone recursively or use structuredClone." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst original = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nfunction deepClone(val) {\n  // Implement deep clone\n}\nconst clone = deepClone(original);\nclone.user.name = 'Updated';\nconsole.log(original.user.name, clone.user.name);" }],
+    "editorial": { "explanation": "Recursively clone arrays and plain objects so nested mutations never affect the original.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst original = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nfunction deepClone(val) {\n  if (val === null || typeof val !== 'object') return val;\n  if (Array.isArray(val)) return val.map(deepClone);\n  const out = {};\n  for (const [k, v] of Object.entries(val)) out[k] = deepClone(v);\n  return out;\n}\nconst clone = deepClone(original);\nclone.user.name = 'Updated';\nconsole.log(original.user.name, clone.user.name);", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "{\"user\":{\"name\":\"Alice\",\"tags\":[\"js\"]}}", "expectedOutput": "Alice Updated", "isHidden": false },
+      { "id": "t2", "input": "{\"user\":{\"name\":\"Deepak\",\"meta\":{\"role\":\"dev\"}}}", "expectedOutput": "Deepak Updated", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "closures-and-lexical-environment",
+    "title": "Memoize Addition Calls",
+    "slug": "js-memoize-addition",
+    "statement": "Line 1 is a JSON array of [a,b] pairs. Wrap add(a,b) with a memoize closure and print the total number of actual underlying computations performed.",
+    "difficulty": "medium",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= pairs.length <= 10^4"],
+    "examples": [
+      { "input": "[[1,2],[2,3],[1,2],[2,3],[3,4]]", "output": "3" }
+    ],
+    "hints": [{ "order": 1, "content": "Store computed values in a Map keyed by `${a},${b}` inside the closure." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst pairs = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nlet calls = 0;\nconst add = (a, b) => { calls++; return a + b; };\nfunction memoize(fn) {\n  // Cache by arguments\n}\nconst memoAdd = memoize(add);\nfor (const [a, b] of pairs) memoAdd(a, b);\nconsole.log(calls);" }],
+    "editorial": { "explanation": "A Map inside the memoize closure caches outputs by serialized arguments so duplicates return in O(1).", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst pairs = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nlet calls = 0;\nconst add = (a, b) => { calls++; return a + b; };\nfunction memoize(fn) {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const res = fn(...args);\n    cache.set(key, res);\n    return res;\n  };\n}\nconst memoAdd = memoize(add);\nfor (const [a, b] of pairs) memoAdd(a, b);\nconsole.log(calls);", "timeComplexity": "O(n)", "spaceComplexity": "O(u)" }] },
+    "testCases": [
+      { "id": "t1", "input": "[[1,2],[2,3],[1,2],[2,3],[3,4]]", "expectedOutput": "3", "isHidden": false },
+      { "id": "t2", "input": "[[5,5],[5,5],[5,5]]", "expectedOutput": "1", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "destructuring-and-modern-syntax",
+    "title": "Unique Array Preserving Order",
+    "slug": "js-unique-preserve-order",
+    "statement": "Given a JSON array of numbers or strings, print a new JSON array containing only the first occurrence of each element in original order.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["0 <= arr.length <= 10^4"],
+    "examples": [
+      { "input": "[3,1,2,1,3,4]", "output": "[3,1,2,4]" }
+    ],
+    "hints": [{ "order": 1, "content": "JavaScript Set preserves insertion order." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst arr = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconsole.log(JSON.stringify([...new Set(arr)]));" }],
+    "editorial": { "explanation": "Spread a Set back into an array to deduplicate in O(n) average time while preserving order.", "solutions": [{ "language": "javascript", "code": "const fs = require('fs');\nconst arr = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconsole.log(JSON.stringify([...new Set(arr)]));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "[3,1,2,1,3,4]", "expectedOutput": "[3,1,2,4]", "isHidden": false },
+      { "id": "t2", "input": "[\"a\",\"b\",\"a\",\"c\"]", "expectedOutput": "[\"a\",\"b\",\"c\"]", "isHidden": true }
+    ],
+    "status": "published"
+  }
+]

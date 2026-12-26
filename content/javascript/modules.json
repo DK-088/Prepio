@@ -1,0 +1,8 @@
+[
+  { "learningPathSlug": "javascript", "title": "Core Fundamentals", "slug": "core-fundamentals", "description": "Execution context, hoisting, lexical scope, and modern variable declarations.", "sequence": 1, "status": "published" },
+  { "learningPathSlug": "javascript", "title": "Functions and Closures", "slug": "functions-and-closures", "description": "Closures, explicit and implicit this binding, higher-order functions, and currying.", "sequence": 2, "status": "published" },
+  { "learningPathSlug": "javascript", "title": "Objects and Prototypes", "slug": "objects-and-prototypes", "description": "Prototype chains, ES classes, private fields, and shallow vs deep copying.", "sequence": 3, "status": "published" },
+  { "learningPathSlug": "javascript", "title": "Asynchronous JavaScript", "slug": "asynchronous-javascript", "description": "Event loop ordering, Promises, combinators, and resilient async/await patterns.", "sequence": 4, "status": "published" },
+  { "learningPathSlug": "javascript", "title": "Modern ES2024+ and Internals", "slug": "modern-es-and-internals", "description": "Ergonomic syntax, optional chaining, nullish coalescing, and ESM vs CJS modules.", "sequence": 5, "status": "published" },
+  { "learningPathSlug": "javascript", "title": "Browser and Performance", "slug": "browser-and-performance", "description": "Debounce, throttle, and memory management for fast production web apps.", "sequence": 6, "status": "published" }
+]

@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "usestate-and-batching",
+  "title": "useState and Automatic Batching",
+  "slug": "usestate-and-batching-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "State Updates Are Snapshots" } },
+    { "type": "paragraph", "data": { "text": "State values remain fixed for the duration of a single render. When the next state depends on the previous state, pass a functional updater (prev => prev + 1). React 18+ automatically batches multiple state updates inside event handlers, promises, and timeouts into a single re-render." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "batching.jsx",
+        "code": "function handleIncrementTwice() {\n  setCount((prev) => prev + 1);\n  setCount((prev) => prev + 1);\n  // Result: +2 in a single re-render\n}"
+      }
+    }
+  ]
+}

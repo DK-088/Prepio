@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "destructuring-and-modern-syntax",
+  "title": "Destructuring, Spread and Optional Chaining",
+  "slug": "destructuring-and-modern-syntax-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Safe, Concise Modern Expressions" } },
+    { "type": "paragraph", "data": { "text": "Combine destructuring defaults, optional chaining (?.), and nullish coalescing (??) to eliminate verbose defensive checks without accidentally swallowing valid falsy values like 0 or false." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "modern-syntax.js",
+        "code": "const response = { user: { name: 'Maya', retries: 0 } };\nconst retries = response.user?.retries ?? 3;\nconsole.log(retries); // 0 (unlike || which would return 3)\n\nconst { name = 'Guest' } = response.user ?? {};\nconsole.log(name); // 'Maya'"
+      }
+    }
+  ]
+}

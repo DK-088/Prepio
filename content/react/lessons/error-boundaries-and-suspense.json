@@ -1,0 +1,14 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "error-boundaries-and-suspense",
+  "title": "Error Boundaries and Suspense",
+  "slug": "error-boundaries-and-suspense-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Graceful Crash Recovery" } },
+    { "type": "paragraph", "data": { "text": "Error Boundaries catch JavaScript exceptions thrown while rendering, in constructors, or in lifecycle methods of child components and display a fallback UI instead of crashing the whole app." } },
+    { "type": "callout", "data": { "variant": "warning", "title": "What They Do Not Catch", "text": "Error Boundaries do NOT catch errors inside event handlers, setTimeout/async callbacks, or the Error Boundary itself — wrap those in try/catch." } }
+  ]
+}

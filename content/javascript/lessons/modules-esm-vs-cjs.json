@@ -1,0 +1,25 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "modules-esm-vs-cjs",
+  "title": "Modules: ES Modules vs CommonJS",
+  "slug": "modules-esm-vs-cjs-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Static vs Dynamic Module Systems" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Feature", "ES Modules (ESM)", "CommonJS (CJS)"],
+        "rows": [
+          ["Syntax", "import / export", "require() / module.exports"],
+          ["Loading", "Async, statically analyzable", "Sync, dynamic at runtime"],
+          ["Tree Shaking", "Yes (bundlers drop unused exports)", "Limited"],
+          ["Bindings", "Live read-only bindings", "Copied value references"]
+        ]
+      }
+    },
+    { "type": "callout", "data": { "variant": "info", "title": "Modern Standard", "text": "Prefer ESM (import/export) for new frontend and Node.js 20+ projects to unlock top-level await, browser compatibility, and optimal bundle tree-shaking." } }
+  ]
+}

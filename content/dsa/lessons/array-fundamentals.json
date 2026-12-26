@@ -1,0 +1,105 @@
+{
+  "learningPathSlug": "dsa",
+  "topicSlug": "array-fundamentals",
+  "title": "Understanding Arrays in JavaScript",
+  "slug": "understanding-arrays-in-javascript",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "1. Introduction" } },
+    { "type": "paragraph", "data": { "text": "Arrays are the most frequently used data structure in coding interviews. Almost every other pattern—two pointers, sliding window, prefix sums, sorting, and dynamic programming—builds directly on array indexing and traversal." } },
+    { "type": "heading", "data": { "level": 2, "text": "2. What is an Array?" } },
+    { "type": "paragraph", "data": { "text": "An array stores an ordered sequence of elements indexed starting at 0. In classic computer science, elements live in contiguous memory so accessing any index takes constant time. In JavaScript, arrays are dynamic and can grow or shrink automatically." } },
+    { "type": "heading", "data": { "level": 2, "text": "3. Operation Complexity Overview" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Operation", "Example", "Time Complexity", "Why"],
+        "rows": [
+          ["Access by index", "arr[i]", "O(1)", "Direct offset lookup"],
+          ["Append at end", "arr.push(x)", "O(1) amortized", "No shifting required"],
+          ["Remove from end", "arr.pop()", "O(1)", "Shortens tail"],
+          ["Insert/remove at front", "arr.unshift(x) / shift()", "O(n)", "Shifts remaining elements"],
+          ["Linear search", "arr.indexOf(x)", "O(n)", "May inspect every element"]
+        ]
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "4. Visual Index Layout" } },
+    {
+      "type": "diagram",
+      "data": {
+        "title": "Zero-indexed array layout",
+        "content": "Index:   [ 0 ]  [ 1 ]  [ 2 ]  [ 3 ]  [ 4 ]\nValue:   [ 10 ] [ 24 ] [ 31 ] [ 42 ] [ 58 ]\nLength:  5   |   Last valid index: arr.length - 1 (4)",
+        "caption": "Accessing arr[3] jumps directly to 42 without scanning earlier items."
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "5. Step-by-Step Example: Finding Maximum & Running Sum" } },
+    {
+      "type": "example",
+      "data": {
+        "title": "Single-pass scan",
+        "input": "nums = [4, -1, 7, 2, 9]",
+        "output": "{ max: 9, sum: 21 }",
+        "explanation": "Initialize max to nums[0] and sum to 0. Visit each item once, updating both running values in a single linear pass."
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "6. JavaScript Implementation" } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "analyzeArray.js",
+        "code": "function analyzeArray(nums) {\n  if (nums.length === 0) {\n    return { max: null, sum: 0 };\n  }\n\n  let max = nums[0];\n  let sum = 0;\n\n  for (let i = 0; i < nums.length; i++) {\n    const value = nums[i];\n    sum += value;\n    if (value > max) {\n      max = value;\n    }\n  }\n\n  return { max, sum };\n}\n\nconsole.log(analyzeArray([4, -1, 7, 2, 9])); // { max: 9, sum: 21 }"
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "7. Complexity Analysis" } },
+    {
+      "type": "complexity",
+      "data": {
+        "time": "O(n) — visits every element once",
+        "space": "O(1) — uses only two scalar variables",
+        "note": "Always check the empty array edge case before reading nums[0]."
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "8. Common Mistakes" } },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "warning",
+        "title": "Watch out for hidden O(n) operations",
+        "text": "Calling arr.shift(), arr.unshift(), or arr.includes() inside a for-loop silently turns a linear solution into O(n^2)."
+      }
+    },
+    {
+      "type": "bullet_list",
+      "data": {
+        "items": [
+          "Off-by-one loops using i <= arr.length instead of i < arr.length.",
+          "Initializing max to 0 instead of nums[0] or -Infinity (breaks on all-negative arrays).",
+          "Calling arr.sort() without a comparator — JavaScript sorts numbers lexicographically by default."
+        ]
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "9. Interview Questions" } },
+    {
+      "type": "numbered_list",
+      "data": {
+        "items": [
+          "Why is arr.push() faster than arr.unshift() on large arrays?",
+          "How does JavaScript's Array.prototype.sort behave on [10, 2, 1] without a comparator?",
+          "When would you mutate an array in place versus returning a new copy?"
+        ]
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "10. Summary & Practice Checklist" } },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "tip",
+        "title": "Ready to practice",
+        "text": "Try reversing an array in place, rotating by k steps, and removing duplicates from a sorted array using O(1) extra space."
+      }
+    }
+  ]
+}

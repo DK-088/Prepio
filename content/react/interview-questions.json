@@ -1,0 +1,194 @@
+[
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "rendering-lists-and-keys",
+    "question": "Why should you avoid using the array index as a React `key` when list items can be reordered or deleted?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "React forbids numeric keys completely" },
+      { "label": "B", "text": "Indexes shift after reorder/delete, causing mismatched component state and DOM updates" },
+      { "label": "C", "text": "Index keys disable CSS styling" },
+      { "label": "D", "text": "Index keys prevent onClick handlers from firing" }
+    ],
+    "correctOption": "B",
+    "explanation": "React uses keys to match elements across renders; shifting indexes attach old state to the wrong item.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "usestate-and-batching",
+    "question": "If you call `setCount(count + 1)` twice in the same click handler starting from 0, what is `count` after the render?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "2" },
+      { "label": "B", "text": "1" },
+      { "label": "C", "text": "0" },
+      { "label": "D", "text": "Throws an error" }
+    ],
+    "correctOption": "B",
+    "explanation": "Both calls read the same snapshot (0) from the current render. Use functional updates `setCount(c => c + 1)` to get 2.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "useeffect-and-cleanup",
+    "question": "When does the cleanup function returned from `useEffect` run?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "Only once when the browser tab closes" },
+      { "label": "B", "text": "Before the effect re-runs due to dependency changes and when the component unmounts" },
+      { "label": "C", "text": "Immediately before the first render" },
+      { "label": "D", "text": "Only if an error is thrown" }
+    ],
+    "correctOption": "B",
+    "explanation": "React cleans up the previous effect before running the next one and again on unmount.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "useref-and-dom-access",
+    "question": "What happens when you mutate `ref.current` created by `useRef`?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "It triggers an immediate re-render" },
+      { "label": "B", "text": "It persists across renders without triggering a re-render" },
+      { "label": "C", "text": "It resets to null on every render" },
+      { "label": "D", "text": "It throws a strict-mode error" }
+    ],
+    "correctOption": "B",
+    "explanation": "useRef returns a mutable { current } object whose value persists across renders without causing re-renders.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "lifting-state-and-derived-state",
+    "question": "You have `items` in state and want to display `totalPrice`. What is the cleanest React pattern?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "Store totalPrice in a second useState and sync it inside useEffect" },
+      { "label": "B", "text": "Compute totalPrice directly during render from items" },
+      { "label": "C", "text": "Store totalPrice in localStorage" },
+      { "label": "D", "text": "Read totalPrice from the DOM with querySelector" }
+    ],
+    "correctOption": "B",
+    "explanation": "Derived values should be computed during render so state stays single-source-of-truth with zero extra render cycle.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "memo-usememo-usecallback",
+    "question": "What is the key difference between `useMemo` and `useCallback`?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "useMemo memoizes a computed value; useCallback memoizes a function reference" },
+      { "label": "B", "text": "useCallback runs on the server only" },
+      { "label": "C", "text": "useMemo replaces useEffect" },
+      { "label": "D", "text": "There is no difference" }
+    ],
+    "correctOption": "A",
+    "explanation": "useCallback(fn, deps) is equivalent to useMemo(() => fn, deps).",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "context-api",
+    "question": "What happens to all consumers of a React Context when its Provider `value` reference changes?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "Nothing happens unless they call setState" },
+      { "label": "B", "text": "Every component reading that context re-renders" },
+      { "label": "C", "text": "Only the root App re-renders" },
+      { "label": "D", "text": "React throws a warning" }
+    ],
+    "correctOption": "B",
+    "explanation": "Context notifies every consumer whenever the Provider value changes by Object.is comparison — split contexts to minimize re-renders.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "re-rendering-rules",
+    "question": "When a parent component re-renders, what does React do with its child components by default?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "Skips children whose props did not change" },
+      { "label": "B", "text": "Re-renders children recursively unless wrapped in React.memo or passed as unchanged children prop" },
+      { "label": "C", "text": "Unmounts and remounts every child" },
+      { "label": "D", "text": "Never re-renders children" }
+    ],
+    "correctOption": "B",
+    "explanation": "By default, a parent re-render re-renders all children rendered inside it, though unchanged DOM nodes are not mutated.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "controlled-vs-uncontrolled-forms",
+    "question": "What defines a controlled form input in React?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "The DOM manages the value and React reads it via a ref" },
+      { "label": "B", "text": "React state is the single source of truth via value and onChange" },
+      { "label": "C", "text": "The input has a required HTML attribute" },
+      { "label": "D", "text": "The input uses defaultValue" }
+    ],
+    "correctOption": "B",
+    "explanation": "Controlled inputs bind `value` to React state and update it through `onChange`.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "custom-hooks",
+    "question": "Which naming and usage rule applies to all React custom hooks?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "Must start with `use` and be called only at the top level of React functions/hooks" },
+      { "label": "B", "text": "Must return JSX" },
+      { "label": "C", "text": "Can be called conditionally inside if statements" },
+      { "label": "D", "text": "Must be declared as a class" }
+    ],
+    "correctOption": "A",
+    "explanation": "React relies on consistent top-level hook call order across renders, and the `use` prefix enables lint enforcement.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "error-boundaries-and-suspense",
+    "question": "Which type of error does a React Error Boundary NOT catch?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "Errors thrown during rendering of a child component" },
+      { "label": "B", "text": "Errors inside event handlers like onClick or async callbacks" },
+      { "label": "C", "text": "Errors in child constructors" },
+      { "label": "D", "text": "Errors in lifecycle methods" }
+    ],
+    "correctOption": "B",
+    "explanation": "Error Boundaries only catch errors in the React render/lifecycle tree — handle event handler and async errors with try/catch.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "react",
+    "topicSlug": "code-splitting-and-lazy",
+    "question": "Which component must wrap a `React.lazy()` component to show a loading state while its chunk downloads?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "React.Fragment" },
+      { "label": "B", "text": "React.Suspense" },
+      { "label": "C", "text": "React.StrictMode" },
+      { "label": "D", "text": "React.Profiler" }
+    ],
+    "correctOption": "B",
+    "explanation": "Suspense displays its `fallback` UI until the lazy-loaded module finishes downloading.",
+    "status": "published"
+  }
+]

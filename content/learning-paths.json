@@ -1,0 +1,85 @@
+[
+  {
+    "title": "Data Structures and Algorithms",
+    "slug": "dsa",
+    "description": "Master problem-solving patterns, complexity analysis, core data structures, and classic interview algorithms using JavaScript.",
+    "icon": "code-2",
+    "category": "Core CS",
+    "level": "all",
+    "defaultLanguage": "javascript",
+    "estimatedHours": 80,
+    "sequence": 1,
+    "status": "published"
+  },
+  {
+    "title": "JavaScript",
+    "slug": "javascript",
+    "description": "Deep dive into closures, prototypes, async/await, the event loop, memory management, and modern ES2024+ features.",
+    "icon": "braces",
+    "category": "Languages",
+    "level": "all",
+    "defaultLanguage": "javascript",
+    "estimatedHours": 40,
+    "sequence": 2,
+    "status": "published"
+  },
+  {
+    "title": "React.js",
+    "slug": "react",
+    "description": "Hooks, state architecture, rendering lifecycle, performance optimization, and accessible component design.",
+    "icon": "layers",
+    "category": "Frontend",
+    "level": "intermediate",
+    "defaultLanguage": "javascript",
+    "estimatedHours": 35,
+    "sequence": 3,
+    "status": "published"
+  },
+  {
+    "title": "Node.js",
+    "slug": "nodejs",
+    "description": "Event-driven architecture, streams, REST APIs, authentication, concurrency, and production backend reliability.",
+    "icon": "server",
+    "category": "Backend",
+    "level": "intermediate",
+    "defaultLanguage": "javascript",
+    "estimatedHours": 35,
+    "sequence": 4,
+    "status": "draft"
+  },
+  {
+    "title": "SQL",
+    "slug": "sql",
+    "description": "Relational modeling, joins, aggregations, window functions, indexing strategies, and query optimization.",
+    "icon": "database",
+    "category": "Data",
+    "level": "all",
+    "defaultLanguage": "sql",
+    "estimatedHours": 25,
+    "sequence": 5,
+    "status": "draft"
+  },
+  {
+    "title": "Python",
+    "slug": "python",
+    "description": "Pythonic idioms, data model, standard library essentials, and interview problem-solving techniques.",
+    "icon": "terminal",
+    "category": "Languages",
+    "level": "all",
+    "defaultLanguage": "python",
+    "estimatedHours": 30,
+    "sequence": 6,
+    "status": "draft"
+  },
+  {
+    "title": "System Design",
+    "slug": "system-design",
+    "description": "Scalability fundamentals, caching, load balancing, storage tradeoffs, queues, and designing distributed systems.",
+    "icon": "network",
+    "category": "Architecture",
+    "level": "advanced",
+    "estimatedHours": 45,
+    "sequence": 7,
+    "status": "draft"
+  }
+]

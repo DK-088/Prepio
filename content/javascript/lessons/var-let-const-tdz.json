@@ -1,0 +1,32 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "var-let-const-tdz",
+  "title": "var, let, const and the Temporal Dead Zone",
+  "slug": "var-let-const-tdz-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Comparing Declarations" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Keyword", "Scope", "Re-assignable", "Re-declarable", "TDZ"],
+        "rows": [
+          ["var", "Function", "Yes", "Yes", "No"],
+          ["let", "Block", "Yes", "No", "Yes"],
+          ["const", "Block", "No (binding)", "No", "Yes"]
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "const-mutation.js",
+        "code": "const user = { name: 'Prepio' };\nuser.name = 'Updated'; // Allowed — binding is constant, object is mutable\n// user = {};          // TypeError: Assignment to constant variable\n\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0); // 0, 1, 2 (fresh binding per iteration)\n}"
+      }
+    },
+    { "type": "callout", "data": { "variant": "info", "title": "Best Practice", "text": "Default to const, use let only when reassignment is required, and avoid var in modern codebases." } }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "learningPathSlug": "dsa",
+  "topicSlug": "big-o-notation",
+  "title": "Introduction to Big O Notation",
+  "slug": "intro-to-big-o-notation",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "1. Introduction" } },
+    { "type": "paragraph", "data": { "text": "Big O notation describes how an algorithm's runtime or memory usage scales as the input size n grows large. It lets you compare solutions objectively without depending on CPU speed." } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Complexity", "Name", "Example"],
+        "rows": [
+          ["O(1)", "Constant", "Array index lookup"],
+          ["O(log n)", "Logarithmic", "Binary search"],
+          ["O(n)", "Linear", "Single loop over array"],
+          ["O(n log n)", "Linearithmic", "Merge sort / Timsort"],
+          ["O(n^2)", "Quadratic", "Nested loops comparing all pairs"]
+        ]
+      }
+    },
+    { "type": "heading", "data": { "level": 2, "text": "2. JavaScript Comparison" } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "hasDuplicate.js",
+        "code": "// O(n^2) time, O(1) space — brute force\nfunction hasDuplicateSlow(nums) {\n  for (let i = 0; i < nums.length; i++) {\n    for (let j = i + 1; j < nums.length; j++) {\n      if (nums[i] === nums[j]) return true;\n    }\n  }\n  return false;\n}\n\n// O(n) time, O(n) space — using a Set\nfunction hasDuplicateFast(nums) {\n  const seen = new Set();\n  for (const num of nums) {\n    if (seen.has(num)) return true;\n    seen.add(num);\n  }\n  return false;\n}"
+      }
+    },
+    {
+      "type": "complexity",
+      "data": {
+        "time": "Drop constants (2n → n) and non-dominant terms (n^2 + n → n^2)",
+        "space": "Count extra memory allocated proportional to n"
+      }
+    },
+    {
+      "type": "callout",
+      "data": {
+        "variant": "info",
+        "title": "Interview Tip",
+        "text": "Always state both time and space complexity after presenting your solution, and mention any tradeoffs between them."
+      }
+    }
+  ]
+}

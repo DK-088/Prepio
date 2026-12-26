@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "lifting-state-and-derived-state",
+  "title": "Lifting State and Derived State",
+  "slug": "lifting-state-and-derived-state-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Single Source of Truth" } },
+    { "type": "paragraph", "data": { "text": "Whenever two sibling components need the same data, lift that state to their closest common parent. Never mirror props or computed totals inside a second useState — calculate derived values inline during render." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "derived.jsx",
+        "code": "function Cart({ items }) {\n  // Derived directly — no useEffect or duplicate state needed\n  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);\n  return <strong>Total: {total}</strong>;\n}"
+      }
+    }
+  ]
+}

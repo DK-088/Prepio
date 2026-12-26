@@ -1,0 +1,138 @@
+[
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "big-o-notation",
+    "question": "What is the time complexity of accessing an element by index in an array?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "O(1)" },
+      { "label": "B", "text": "O(log n)" },
+      { "label": "C", "text": "O(n)" },
+      { "label": "D", "text": "O(n log n)" }
+    ],
+    "correctOption": "A",
+    "explanation": "Direct index addressing computes the offset in constant time O(1).",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "binary-search",
+    "question": "Which precondition is strictly required for standard binary search to work correctly?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "All numbers must be positive" },
+      { "label": "B", "text": "The array must be sorted (monotonic)" },
+      { "label": "C", "text": "Array length must be a power of 2" },
+      { "label": "D", "text": "No duplicate elements allowed" }
+    ],
+    "correctOption": "B",
+    "explanation": "Binary search halves the search space by relying on monotonic ordering.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "hashmap-and-hashset",
+    "question": "What is the average-case lookup time complexity of JavaScript Map.prototype.get?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "O(1)" },
+      { "label": "B", "text": "O(log n)" },
+      { "label": "C", "text": "O(n)" },
+      { "label": "D", "text": "O(n^2)" }
+    ],
+    "correctOption": "A",
+    "explanation": "Hash-based maps provide O(1) average lookup time.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "merge-sort",
+    "question": "What is the worst-case time complexity of Merge Sort?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "O(n)" },
+      { "label": "B", "text": "O(n log n)" },
+      { "label": "C", "text": "O(n^2)" },
+      { "label": "D", "text": "O(log n)" }
+    ],
+    "correctOption": "B",
+    "explanation": "Merge Sort always splits evenly into log n levels and merges n items per level.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "stack-and-queue",
+    "question": "Which data structure operates on a Last-In, First-Out (LIFO) ordering?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "Queue" },
+      { "label": "B", "text": "Stack" },
+      { "label": "C", "text": "Min Heap" },
+      { "label": "D", "text": "Graph" }
+    ],
+    "correctOption": "B",
+    "explanation": "A stack pushes and pops from the same top end (LIFO).",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "bfs-and-dfs",
+    "question": "Which traversal guarantees finding the shortest path in an unweighted graph?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "Depth-First Search (DFS)" },
+      { "label": "B", "text": "Breadth-First Search (BFS)" },
+      { "label": "C", "text": "Inorder Traversal" },
+      { "label": "D", "text": "Postorder Traversal" }
+    ],
+    "correctOption": "B",
+    "explanation": "BFS explores vertices level by level in order of edge distance from the source.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "array-fundamentals",
+    "question": "Why is Array.prototype.unshift() O(n) while push() is O(1) amortized in JavaScript?",
+    "questionType": "technical",
+    "difficulty": "easy",
+    "answer": "push() appends at the end index without moving existing items, while unshift() must shift every existing element one index to the right.",
+    "explanation": "Use a pointer or deque approach when frequent front removals/insertions are needed.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "two-pointers",
+    "question": "When should you prefer the Two Pointers pattern over a HashMap?",
+    "questionType": "technical",
+    "difficulty": "medium",
+    "answer": "When the input is already sorted (or can be sorted without hurting constraints) and you want O(1) auxiliary space instead of O(n) hash storage.",
+    "explanation": "Opposite-end pointers eliminate duplicate candidate pairs cleanly in linear time.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "memoization",
+    "question": "Explain the core difference between Memoization and Tabulation in Dynamic Programming.",
+    "questionType": "technical",
+    "difficulty": "medium",
+    "answer": "Memoization is top-down recursion with caching of subproblem results on demand. Tabulation is bottom-up iteration filling a DP table from base cases upward.",
+    "explanation": "Tabulation avoids deep recursion call stacks and often enables space optimization.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "shortest-path-fundamentals",
+    "question": "Why can Dijkstra's algorithm produce incorrect results with negative edge weights?",
+    "questionType": "technical",
+    "difficulty": "hard",
+    "answer": "Dijkstra greedily assumes that once a node is popped with the smallest tentative distance, no later path can improve it. Negative edges break that invariant.",
+    "explanation": "Use Bellman-Ford when negative edge weights may exist.",
+    "status": "published"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "event-loop-and-microtasks",
+  "title": "The Event Loop, Microtasks and Macrotasks",
+  "slug": "event-loop-and-microtasks-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "How Single-Threaded JavaScript Schedules Async Work" } },
+    { "type": "paragraph", "data": { "text": "JavaScript executes synchronous frames on the Call Stack. Once the stack clears, the Event Loop drains the entire Microtask Queue (Promise callbacks, queueMicrotask, MutationObserver) before picking the next task from the Macrotask Queue (setTimeout, setInterval, I/O)." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "event-loop.js",
+        "code": "console.log('1 sync');\nsetTimeout(() => console.log('4 macrotask'), 0);\nPromise.resolve().then(() => console.log('3 microtask'));\nconsole.log('2 sync');"
+      }
+    },
+    { "type": "callout", "data": { "variant": "info", "title": "Priority Rule", "text": "Synchronous code always finishes first, then ALL queued microtasks (including microtasks queued by other microtasks), then ONE macrotask, then render/paint." } }
+  ]
+}

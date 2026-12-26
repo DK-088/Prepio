@@ -1,0 +1,23 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "memo-usememo-usecallback",
+  "title": "React.memo, useMemo and useCallback",
+  "slug": "memo-usememo-usecallback-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Stabilizing Renders, Values and Functions" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["API", "Caches", "Use When"],
+        "rows": [
+          ["React.memo(Comp)", "Rendered output of component", "Child is expensive and receives stable props"],
+          ["useMemo(() => val, deps)", "Computed value / object ref", "Calculation is heavy or passed to memoized child"],
+          ["useCallback(fn, deps)", "Function reference", "Callback is passed to memoized child or effect deps"]
+        ]
+      }
+    }
+  ]
+}

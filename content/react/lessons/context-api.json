@@ -1,0 +1,14 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "context-api",
+  "title": "Sharing State With Context API",
+  "slug": "context-api-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Avoiding Prop Drilling" } },
+    { "type": "paragraph", "data": { "text": "Context lets a parent broadcast low-frequency global values (theme, auth session, locale) to any deeply nested descendant without passing props through every intermediate component." } },
+    { "type": "callout", "data": { "variant": "warning", "title": "Performance Note", "text": "Every consumer re-renders when the Provider value reference changes. Split rapidly updating state into its own context or use a dedicated store like Zustand." } }
+  ]
+}

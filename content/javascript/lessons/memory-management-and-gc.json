@@ -1,0 +1,24 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "memory-management-and-gc",
+  "title": "Memory Management and Garbage Collection",
+  "slug": "memory-management-and-gc-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Reachability and Mark-and-Sweep" } },
+    { "type": "paragraph", "data": { "text": "Modern JavaScript engines reclaim memory using mark-and-sweep garbage collection: starting from GC roots (globals, active call stack), any object no longer reachable through references is freed automatically." } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Common Leak Source", "How to Prevent"],
+        "rows": [
+          ["Forgotten setInterval / listeners", "Always clearInterval / removeEventListener on unmount"],
+          ["Unbounded caches", "Cap size or use WeakMap keyed by objects"],
+          ["Detached DOM nodes", "Null out JS references after removing elements"]
+        ]
+      }
+    }
+  ]
+}

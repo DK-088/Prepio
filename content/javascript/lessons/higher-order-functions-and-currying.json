@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "higher-order-functions-and-currying",
+  "title": "Higher-Order Functions and Currying",
+  "slug": "higher-order-functions-and-currying-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Functions as First-Class Values" } },
+    { "type": "paragraph", "data": { "text": "A Higher-Order Function (HOF) either takes a function as an argument (like map, filter, reduce) or returns a new function. Currying transforms a multi-argument function f(a, b, c) into nested unary calls f(a)(b)(c)." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "curry.js",
+        "code": "const multiply = (a) => (b) => a * b;\nconst double = multiply(2);\nconsole.log(double(7)); // 14\n\nconst pipe = (...fns) => (x) => fns.reduce((acc, fn) => fn(acc), x);\nconst format = pipe(\n  (s) => s.trim(),\n  (s) => s.toLowerCase(),\n);\nconsole.log(format('  Prepio  ')); // 'prepio'"
+      }
+    }
+  ]
+}

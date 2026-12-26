@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "async-await-error-handling",
+  "title": "async/await and Error Handling",
+  "slug": "async-await-error-handling-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Avoid Accidental Sequential Waterfalls" } },
+    { "type": "paragraph", "data": { "text": "async/await makes Promise chains read synchronously, but placing independent awaits one after another forces them to run sequentially. Start independent promises first, then await them together with Promise.all." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "parallel-await.js",
+        "code": "async function loadDashboard(userId) {\n  try {\n    const [profile, tasks] = await Promise.all([\n      fetch(`/api/users/${userId}`).then((r) => r.json()),\n      fetch(`/api/tasks/${userId}`).then((r) => r.json()),\n    ]);\n    return { profile, tasks };\n  } catch (err) {\n    console.error('Failed to load dashboard:', err);\n    throw err;\n  }\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "custom-hooks",
+  "title": "Building Reusable Custom Hooks",
+  "slug": "custom-hooks-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Extracting Stateful Logic" } },
+    { "type": "paragraph", "data": { "text": "Custom hooks are JavaScript functions prefixed with use that compose built-in hooks to share stateful behavior (not state itself) across multiple components." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "useDebounce.js",
+        "code": "export function useDebounce(value, delay = 300) {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(id);\n  }, [value, delay]);\n  return debounced;\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "code-splitting-and-lazy",
+  "title": "Code Splitting and Lazy Loading",
+  "slug": "code-splitting-and-lazy-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Loading Heavy Routes On Demand" } },
+    { "type": "paragraph", "data": { "text": "Use React.lazy with dynamic import() and wrap it in Suspense so users download only the JavaScript required for the page they are visiting." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "lazy-route.jsx",
+        "code": "const AnalyticsPage = React.lazy(() => import('./AnalyticsPage'));\n\nreturn (\n  <Suspense fallback={<div>Loading analytics…</div>}>\n    <AnalyticsPage />\n  </Suspense>\n);"
+      }
+    }
+  ]
+}

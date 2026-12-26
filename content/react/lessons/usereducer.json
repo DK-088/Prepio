@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "usereducer",
+  "title": "Managing Complex State With useReducer",
+  "slug": "usereducer-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Predictable Action-Driven Transitions" } },
+    { "type": "paragraph", "data": { "text": "When multiple state values update together based on user events, centralizing transitions inside a pure reducer function makes state updates easier to read, test, and debug." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "reducer.jsx",
+        "code": "function reducer(state, action) {\n  switch (action.type) {\n    case 'inc': return { count: state.count + 1 };\n    case 'reset': return { count: 0 };\n    default: return state;\n  }\n}\n\nconst [state, dispatch] = useReducer(reducer, { count: 0 });"
+      }
+    }
+  ]
+}

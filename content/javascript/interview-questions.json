@@ -1,0 +1,194 @@
+[
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "var-let-const-tdz",
+    "question": "What happens if you access a `let` variable before its declaration inside the same block?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "It evaluates to undefined" },
+      { "label": "B", "text": "It throws a ReferenceError (Temporal Dead Zone)" },
+      { "label": "C", "text": "It evaluates to null" },
+      { "label": "D", "text": "It silently falls back to window property" }
+    ],
+    "correctOption": "B",
+    "explanation": "let and const are hoisted but uninitialized until their declaration executes; accessing them earlier triggers a ReferenceError.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "closures-and-lexical-environment",
+    "question": "Which statement best defines a JavaScript closure?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "A function bundled with references to its lexical environment" },
+      { "label": "B", "text": "A function that only accepts primitive arguments" },
+      { "label": "C", "text": "A loop that terminates early with break" },
+      { "label": "D", "text": "A syntax error when braces are unclosed" }
+    ],
+    "correctOption": "A",
+    "explanation": "Closures allow inner functions to remember and access variables from their enclosing lexical scope even after the outer function returns.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "event-loop-and-microtasks",
+    "question": "In what order does this print? `console.log(1); setTimeout(() => console.log(2), 0); Promise.resolve().then(() => console.log(3)); console.log(4);`",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "1, 2, 3, 4" },
+      { "label": "B", "text": "1, 4, 2, 3" },
+      { "label": "C", "text": "1, 4, 3, 2" },
+      { "label": "D", "text": "1, 3, 4, 2" }
+    ],
+    "correctOption": "C",
+    "explanation": "Synchronous code runs first (1, 4), then microtasks (Promise.then → 3) drain before macrotasks (setTimeout → 2).",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "this-call-apply-bind",
+    "question": "How does an arrow function determine the value of `this`?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "From the object before the dot at call time" },
+      { "label": "B", "text": "Lexically from its enclosing scope" },
+      { "label": "C", "text": "Always from globalThis" },
+      { "label": "D", "text": "Only via Function.prototype.call" }
+    ],
+    "correctOption": "B",
+    "explanation": "Arrow functions do not create their own `this` binding; they inherit `this` lexically from where they are defined.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "this-call-apply-bind",
+    "question": "Which method returns a new function with `this` permanently bound without invoking it immediately?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "call" },
+      { "label": "B", "text": "apply" },
+      { "label": "C", "text": "bind" },
+      { "label": "D", "text": "exec" }
+    ],
+    "correctOption": "C",
+    "explanation": "bind creates and returns a bound function; call and apply invoke the function immediately.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "promises-and-combinators",
+    "question": "Which Promise combinator waits for all promises to settle and reports each outcome regardless of rejections?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "Promise.all" },
+      { "label": "B", "text": "Promise.allSettled" },
+      { "label": "C", "text": "Promise.race" },
+      { "label": "D", "text": "Promise.any" }
+    ],
+    "correctOption": "B",
+    "explanation": "Promise.allSettled never short-circuits on rejection and returns an array of { status, value | reason } objects.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "deep-vs-shallow-copy",
+    "question": "What does `{ ...user }` create if `user` contains a nested object `user.address`?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "A deep copy of all nested objects" },
+      { "label": "B", "text": "A shallow copy where address still shares the same reference" },
+      { "label": "C", "text": "A frozen immutable object" },
+      { "label": "D", "text": "A JSON string" }
+    ],
+    "correctOption": "B",
+    "explanation": "Object spread only copies top-level properties; nested objects remain shared references.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "destructuring-and-modern-syntax",
+    "question": "What does `0 ?? 42` evaluate to in JavaScript?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "42" },
+      { "label": "B", "text": "0" },
+      { "label": "C", "text": "false" },
+      { "label": "D", "text": "undefined" }
+    ],
+    "correctOption": "B",
+    "explanation": "Nullish coalescing (`??`) only falls back on null or undefined, unlike `||` which also treats 0, '', and false as falsy.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "prototypal-inheritance",
+    "question": "If a property is not found on an object directly, where does JavaScript look next?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "The global window object" },
+      { "label": "B", "text": "The object's internal prototype chain ([[Prototype]])" },
+      { "label": "C", "text": "The previous line's local variable" },
+      { "label": "D", "text": "It immediately throws a TypeError" }
+    ],
+    "correctOption": "B",
+    "explanation": "JavaScript walks the [[Prototype]] chain until it finds the property or reaches null.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "debounce-and-throttle",
+    "question": "Which technique is best suited for an autocomplete search input that should call the API only after the user stops typing for 300ms?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "Debouncing" },
+      { "label": "B", "text": "Throttling" },
+      { "label": "C", "text": "Currying" },
+      { "label": "D", "text": "Hoisting" }
+    ],
+    "correctOption": "A",
+    "explanation": "Debouncing resets the timer on every keystroke and fires once activity pauses for the delay duration.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "execution-context-and-hoisting",
+    "question": "Which declaration can be called before its line appears in the file?",
+    "questionType": "mcq",
+    "difficulty": "easy",
+    "options": [
+      { "label": "A", "text": "const fn = () => {}" },
+      { "label": "B", "text": "let fn = function() {}" },
+      { "label": "C", "text": "function fn() {}" },
+      { "label": "D", "text": "class MyClass {}" }
+    ],
+    "correctOption": "C",
+    "explanation": "Function declarations are fully hoisted with their body during the creation phase.",
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "javascript",
+    "topicSlug": "memory-management-and-gc",
+    "question": "Why is `WeakMap` useful for attaching metadata to DOM nodes or objects?",
+    "questionType": "mcq",
+    "difficulty": "medium",
+    "options": [
+      { "label": "A", "text": "It allows primitive string keys" },
+      { "label": "B", "text": "Its keys are weakly held so garbage collection can reclaim unused objects" },
+      { "label": "C", "text": "It is iterable with for..of" },
+      { "label": "D", "text": "It automatically persists to localStorage" }
+    ],
+    "correctOption": "B",
+    "explanation": "WeakMap does not prevent its object keys from being garbage collected when no other references remain.",
+    "status": "published"
+  }
+]

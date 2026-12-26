@@ -1,0 +1,36 @@
+{
+  "learningPathSlug": "dsa",
+  "topicSlug": "two-pointers",
+  "title": "Mastering the Two Pointers Pattern",
+  "slug": "mastering-two-pointers",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "1. Core Idea" } },
+    { "type": "paragraph", "data": { "text": "Two pointers uses two index variables that move through an array or string in a coordinated way. Instead of checking every pair in O(n^2) time, sorted structure or invariants let you eliminate entire groups of candidates per step." } },
+    {
+      "type": "diagram",
+      "data": {
+        "title": "Opposite-end pointers on a sorted array",
+        "content": "nums = [ 1,  3,  4,  7,  11 ], target = 10\n         ^               ^\n        left           right   (1 + 11 = 12 > 10 → move right--)\n\nnums = [ 1,  3,  4,  7,  11 ]\n         ^           ^\n        left       right       (1 + 7 = 8 < 10 → move left++)",
+        "caption": "Each move discards an impossible side, guaranteeing O(n) total steps."
+      }
+    },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "twoSumSorted.js",
+        "code": "function twoSumSorted(nums, target) {\n  let left = 0;\n  let right = nums.length - 1;\n\n  while (left < right) {\n    const sum = nums[left] + nums[right];\n    if (sum === target) {\n      return [left, right];\n    }\n    if (sum < target) {\n      left++;\n    } else {\n      right--;\n    }\n  }\n\n  return null;\n}\n\nconsole.log(twoSumSorted([1, 3, 4, 7, 11], 10)); // [1, 3]"
+      }
+    },
+    {
+      "type": "complexity",
+      "data": {
+        "time": "O(n) — each pointer moves inward at most n times",
+        "space": "O(1) — constant extra variables"
+      }
+    }
+  ]
+}

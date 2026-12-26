@@ -1,0 +1,196 @@
+[
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "array-fundamentals",
+    "title": "Array Sum",
+    "slug": "array-sum",
+    "statement": "Given a line of space-separated integers, output the total sum of all numbers in the array.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= n <= 10^5", "-10^6 <= nums[i] <= 10^6"],
+    "examples": [
+      { "input": "1 2 3 4 5", "output": "15", "explanation": "1 + 2 + 3 + 4 + 5 = 15." },
+      { "input": "-2 7 -5", "output": "0" }
+    ],
+    "hints": [{ "order": 1, "content": "Parse stdin into numbers, then accumulate in a single loop." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\nconst nums = input ? input.split(/\\s+/).map(Number) : [];\nlet sum = 0;\nfor (const n of nums) sum += n;\nconsole.log(sum);" }],
+    "editorial": { "explanation": "Traverse once keeping a running total in O(n) time and O(1) extra space.", "solutions": [{ "language": "javascript", "code": "const nums = require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(nums.reduce((a, b) => a + b, 0));", "timeComplexity": "O(n)", "spaceComplexity": "O(1)" }] },
+    "testCases": [
+      { "id": "t1", "input": "1 2 3 4 5", "expectedOutput": "15", "isHidden": false },
+      { "id": "t2", "input": "-2 7 -5", "expectedOutput": "0", "isHidden": false },
+      { "id": "t3", "input": "100 200 300", "expectedOutput": "600", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "array-fundamentals",
+    "title": "Maximum Element in Array",
+    "slug": "maximum-element-in-array",
+    "statement": "Given space-separated integers, print the largest integer value present.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= n <= 10^5", "-10^9 <= nums[i] <= 10^9"],
+    "examples": [{ "input": "-10 -3 -7 -2", "output": "-2", "explanation": "Be sure not to initialize max to 0." }],
+    "hints": [{ "order": 1, "content": "Initialize max with the first element nums[0]." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Print maximum element\n" }],
+    "editorial": { "explanation": "Scan from index 1 comparing each item to the running maximum.", "solutions": [{ "language": "javascript", "code": "const nums = require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nlet max = nums[0];\nfor (let i = 1; i < nums.length; i++) if (nums[i] > max) max = nums[i];\nconsole.log(max);", "timeComplexity": "O(n)", "spaceComplexity": "O(1)" }] },
+    "testCases": [
+      { "id": "t1", "input": "-10 -3 -7 -2", "expectedOutput": "-2", "isHidden": false },
+      { "id": "t2", "input": "4 9 1 7", "expectedOutput": "9", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "two-pointers",
+    "title": "Check Valid Palindrome",
+    "slug": "check-valid-palindrome",
+    "statement": "Given a string, print true if it reads the same forward and backward ignoring case and non-alphanumeric characters, otherwise print false.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["0 <= s.length <= 10^5"],
+    "examples": [{ "input": "A man, a plan, a canal: Panama", "output": "true" }],
+    "hints": [{ "order": 1, "content": "Normalize or skip non-alphanumeric chars using left and right pointers." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8');\n// Print true or false\n" }],
+    "editorial": { "explanation": "Use opposite-end pointers after lowercasing and skipping non-alphanumeric characters.", "solutions": [{ "language": "javascript", "code": "const clean = require('fs').readFileSync(0,'utf8').toLowerCase().replace(/[^a-z0-9]/g,'');\nlet l=0,r=clean.length-1,ok=true;\nwhile(l<r){if(clean[l++]!==clean[r--]){ok=false;break;}}\nconsole.log(String(ok));", "timeComplexity": "O(n)", "spaceComplexity": "O(1)" }] },
+    "testCases": [
+      { "id": "t1", "input": "A man, a plan, a canal: Panama", "expectedOutput": "true", "isHidden": false },
+      { "id": "t2", "input": "race a car", "expectedOutput": "false", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "two-pointers",
+    "title": "Pair Sum in Sorted Array",
+    "slug": "pair-sum-sorted-array",
+    "statement": "First line contains sorted space-separated integers. Second line contains target. Print true if any pair sums to target, else false.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["2 <= n <= 10^5"],
+    "examples": [{ "input": "1 3 4 7 11\n10", "output": "true", "explanation": "3 + 7 = 10." }],
+    "hints": [{ "order": 1, "content": "Start pointers at 0 and n - 1 and move inward based on sum vs target." }],
+    "starterCode": [{ "language": "javascript", "code": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\nconst nums = lines[0].split(/\\s+/).map(Number);\nconst target = Number(lines[1]);\n// Print true or false\n" }],
+    "editorial": { "explanation": "Opposite-end pointers find a valid pair in linear time without extra space.", "solutions": [{ "language": "javascript", "code": "const [a,t] = require('fs').readFileSync(0,'utf8').trim().split('\\n');\nconst nums=a.split(/\\s+/).map(Number), target=Number(t);\nlet l=0,r=nums.length-1,ok=false;\nwhile(l<r){const s=nums[l]+nums[r];if(s===target){ok=true;break;}if(s<target)l++;else r--;}\nconsole.log(String(ok));", "timeComplexity": "O(n)", "spaceComplexity": "O(1)" }] },
+    "testCases": [
+      { "id": "t1", "input": "1 3 4 7 11\n10", "expectedOutput": "true", "isHidden": false },
+      { "id": "t2", "input": "1 2 4 9\n8", "expectedOutput": "false", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "sliding-window",
+    "title": "Maximum Sum Subarray of Size K",
+    "slug": "max-sum-subarray-k",
+    "statement": "First line contains integers, second line contains window size k. Output the maximum sum of any contiguous subarray of length k.",
+    "difficulty": "medium",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= k <= n <= 10^5"],
+    "examples": [{ "input": "2 1 5 1 3 2\n3", "output": "9", "explanation": "Subarray [5, 1, 3] has sum 9." }],
+    "hints": [{ "order": 1, "content": "Add the incoming right element and subtract the outgoing left element." }],
+    "starterCode": [{ "language": "javascript", "code": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst nums = lines[0].split(/\\s+/).map(Number);\nconst k = Number(lines[1]);\n// Print maximum window sum\n" }],
+    "editorial": { "explanation": "Maintain a fixed-size sliding window sum in O(n) time.", "solutions": [{ "language": "javascript", "code": "const [a,b] = require('fs').readFileSync(0,'utf8').trim().split('\\n');\nconst nums=a.split(/\\s+/).map(Number),k=Number(b);\nlet sum=0;for(let i=0;i<k;i++)sum+=nums[i];\nlet best=sum;for(let i=k;i<nums.length;i++){sum+=nums[i]-nums[i-k];if(sum>best)best=sum;}\nconsole.log(best);", "timeComplexity": "O(n)", "spaceComplexity": "O(1)" }] },
+    "testCases": [
+      { "id": "t1", "input": "2 1 5 1 3 2\n3", "expectedOutput": "9", "isHidden": false },
+      { "id": "t2", "input": "2 3 4 1 5\n2", "expectedOutput": "7", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "hashmap-and-hashset",
+    "title": "Contains Duplicate",
+    "slug": "contains-duplicate",
+    "statement": "Given space-separated integers, print true if any value appears at least twice, otherwise false.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= n <= 10^5"],
+    "examples": [{ "input": "1 2 3 1", "output": "true" }],
+    "hints": [{ "order": 1, "content": "Track seen values in a JavaScript Set." }],
+    "starterCode": [{ "language": "javascript", "code": "const nums = require('fs').readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Print true or false\n" }],
+    "editorial": { "explanation": "Compare Set size against array length or return early on repeat.", "solutions": [{ "language": "javascript", "code": "const nums = require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number);\nconsole.log(String(new Set(nums).size !== nums.length));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "1 2 3 1", "expectedOutput": "true", "isHidden": false },
+      { "id": "t2", "input": "1 2 3 4", "expectedOutput": "false", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "frequency-counting",
+    "title": "Valid Anagram",
+    "slug": "valid-anagram",
+    "statement": "Given two words on separate lines, print true if they are anagrams of each other, else false.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= s.length, t.length <= 10^5"],
+    "examples": [{ "input": "listen\nsilent", "output": "true" }],
+    "hints": [{ "order": 1, "content": "Increment counts for the first string and decrement for the second." }],
+    "starterCode": [{ "language": "javascript", "code": "const [s, t] = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\n// Print true or false\n" }],
+    "editorial": { "explanation": "Count character frequencies using a Map in O(n) time.", "solutions": [{ "language": "javascript", "code": "const [s,t] = require('fs').readFileSync(0,'utf8').trim().split('\\n');\nif(s.length!==t.length){console.log('false');}else{const m=new Map();for(const c of s)m.set(c,(m.get(c)||0)+1);let ok=true;for(const c of t){const v=(m.get(c)||0)-1;if(v<0){ok=false;break;}m.set(c,v);}console.log(String(ok));}", "timeComplexity": "O(n)", "spaceComplexity": "O(k)" }] },
+    "testCases": [
+      { "id": "t1", "input": "listen\nsilent", "expectedOutput": "true", "isHidden": false },
+      { "id": "t2", "input": "rat\ncar", "expectedOutput": "false", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "binary-search",
+    "title": "Classic Binary Search",
+    "slug": "classic-binary-search",
+    "statement": "First line contains sorted integers, second line contains target. Print target's 0-based index or -1 if absent.",
+    "difficulty": "easy",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= n <= 10^5"],
+    "examples": [{ "input": "-1 0 3 5 9 12\n9", "output": "4" }],
+    "hints": [{ "order": 1, "content": "Compute mid = left + Math.floor((right - left) / 2)." }],
+    "starterCode": [{ "language": "javascript", "code": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst nums = lines[0].split(/\\s+/).map(Number);\nconst target = Number(lines[1]);\n// Print index or -1\n" }],
+    "editorial": { "explanation": "Halve the search range every iteration for O(log n) runtime.", "solutions": [{ "language": "javascript", "code": "const [a,b] = require('fs').readFileSync(0,'utf8').trim().split('\\n');\nconst nums=a.split(/\\s+/).map(Number),target=Number(b);\nlet l=0,r=nums.length-1,ans=-1;\nwhile(l<=r){const m=l+((r-l)>>1);if(nums[m]===target){ans=m;break;}if(nums[m]<target)l=m+1;else r=m-1;}\nconsole.log(ans);", "timeComplexity": "O(log n)", "spaceComplexity": "O(1)" }] },
+    "testCases": [
+      { "id": "t1", "input": "-1 0 3 5 9 12\n9", "expectedOutput": "4", "isHidden": false },
+      { "id": "t2", "input": "-1 0 3 5 9 12\n2", "expectedOutput": "-1", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "stack-and-queue",
+    "title": "Valid Parentheses",
+    "slug": "valid-parentheses",
+    "statement": "Given a string of brackets ()[]{}, print true if every opening bracket is closed properly in order, else false.",
+    "difficulty": "medium",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= s.length <= 10^4"],
+    "examples": [{ "input": "{[()]}", "output": "true" }],
+    "hints": [{ "order": 1, "content": "Push opening brackets onto a stack and match closing brackets against stack.pop()." }],
+    "starterCode": [{ "language": "javascript", "code": "const s = require('fs').readFileSync(0, 'utf8').trim();\n// Print true or false\n" }],
+    "editorial": { "explanation": "Use a LIFO stack mapping each closing bracket to its expected opener.", "solutions": [{ "language": "javascript", "code": "const s = require('fs').readFileSync(0,'utf8').trim();\nconst map={')':'(',']':'[','}':'{'},st=[];let ok=true;\nfor(const c of s){if(c==='('||c==='['||c==='{')st.push(c);else if(st.pop()!==map[c]){ok=false;break;}}\nconsole.log(String(ok && st.length===0));", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "{[()]}", "expectedOutput": "true", "isHidden": false },
+      { "id": "t2", "input": "([)]", "expectedOutput": "false", "isHidden": true }
+    ],
+    "status": "published"
+  },
+  {
+    "learningPathSlug": "dsa",
+    "topicSlug": "prefix-sum",
+    "title": "Subarray Sum Equals K",
+    "slug": "subarray-sum-equals-k",
+    "statement": "First line contains integers, second line contains integer k. Count the total number of contiguous subarrays whose sum equals k.",
+    "difficulty": "hard",
+    "supportedLanguages": ["javascript"],
+    "constraints": ["1 <= n <= 2 * 10^4"],
+    "examples": [{ "input": "1 1 1\n2", "output": "2" }],
+    "hints": [{ "order": 1, "content": "Store frequencies of seen prefix sums in a Map; check map.get(prefix - k)." }],
+    "starterCode": [{ "language": "javascript", "code": "const lines = require('fs').readFileSync(0, 'utf8').trim().split('\\n');\nconst nums = lines[0].split(/\\s+/).map(Number);\nconst k = Number(lines[1]);\n// Print subarray count\n" }],
+    "editorial": { "explanation": "Track prefix sum frequencies in a HashMap to count matching ranges in O(n) time.", "solutions": [{ "language": "javascript", "code": "const [a,b] = require('fs').readFileSync(0,'utf8').trim().split('\\n');\nconst nums=a.split(/\\s+/).map(Number),k=Number(b);\nconst m=new Map([[0,1]]);let pre=0,ans=0;\nfor(const x of nums){pre+=x;ans+=m.get(pre-k)||0;m.set(pre,(m.get(pre)||0)+1);}\nconsole.log(ans);", "timeComplexity": "O(n)", "spaceComplexity": "O(n)" }] },
+    "testCases": [
+      { "id": "t1", "input": "1 1 1\n2", "expectedOutput": "2", "isHidden": false },
+      { "id": "t2", "input": "1 2 3 -3 3\n3", "expectedOutput": "4", "isHidden": true }
+    ],
+    "status": "published"
+  }
+]

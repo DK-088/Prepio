@@ -1,0 +1,21 @@
+{
+  "learningPathSlug": "react",
+  "topicSlug": "rendering-lists-and-keys",
+  "title": "Rendering Lists and Keys",
+  "slug": "rendering-lists-and-keys-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "Why Keys Must Be Stable and Unique" } },
+    { "type": "paragraph", "data": { "text": "Keys tell React which list item corresponds to which piece of internal state across renders. Always use stable database IDs rather than array indexes whenever items can be added, removed, filtered, or reordered." } },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "list-keys.jsx",
+        "code": "return (\n  <ul>\n    {tasks.map((task) => (\n      <li key={task.id}>{task.title}</li>\n    ))}\n  </ul>\n);"
+      }
+    }
+  ]
+}

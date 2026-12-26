@@ -1,0 +1,33 @@
+{
+  "learningPathSlug": "javascript",
+  "topicSlug": "this-call-apply-bind",
+  "title": "Understanding this, call, apply and bind",
+  "slug": "this-call-apply-bind-lesson",
+  "sequence": 1,
+  "lessonType": "concept",
+  "status": "published",
+  "contentBlocks": [
+    { "type": "heading", "data": { "level": 2, "text": "The 4 Rules of this" } },
+    {
+      "type": "table",
+      "data": {
+        "headers": ["Rule", "Example", "Value of this"],
+        "rows": [
+          ["Default binding", "fn()", "undefined (strict) / globalThis"],
+          ["Implicit binding", "obj.fn()", "obj"],
+          ["Explicit binding", "fn.call(ctx, a, b)", "ctx"],
+          ["new binding", "new Person()", "Newly created instance"]
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "data": {
+        "language": "javascript",
+        "title": "explicit-binding.js",
+        "code": "function introduce(role, city) {\n  return `${this.name} — ${role} in ${city}`;\n}\nconst dev = { name: 'Asha' };\n\nconsole.log(introduce.call(dev, 'Engineer', 'Chennai'));\nconsole.log(introduce.apply(dev, ['Engineer', 'Chennai']));\nconst bound = introduce.bind(dev, 'Lead');\nconsole.log(bound('Bengaluru'));"
+      }
+    },
+    { "type": "callout", "data": { "variant": "info", "title": "Arrow Functions", "text": "Arrow functions never bind their own this — they inherit it lexically from the enclosing scope, so call/apply/bind cannot override this inside an arrow function." } }
+  ]
+}
