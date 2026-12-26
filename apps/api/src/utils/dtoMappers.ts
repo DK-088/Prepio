@@ -1,8 +1,8 @@
-import type { UserDTO, UserProfileDTO, WorkspaceDTO } from '@preppilot/shared-types';
+import type { UserDTO, UserProfileDTO, WorkspaceDTO } from '@prepio/shared-types';
 import type { UserDoc } from '../modules/users/user.model.js';
 import type { UserProfileDoc } from '../modules/users/userProfile.model.js';
 import type { WorkspaceDoc } from '../modules/workspaces/workspace.model.js';
-import type { WorkspaceMemberRole } from '@preppilot/shared-types';
+import type { WorkspaceMemberRole } from '@prepio/shared-types';
 
 export function toUserDTO(user: Pick<UserDoc, '_id' | 'name' | 'email' | 'role' | 'status' | 'createdAt' | 'updatedAt'>): UserDTO {
   return {

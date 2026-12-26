@@ -6,7 +6,7 @@ import { parseEnv } from '../../config/env.js';
 const testEnv = parseEnv({
   NODE_ENV: 'test',
   PORT: '5001',
-  MONGODB_URI: 'mongodb://127.0.0.1:27017/preppilot_test',
+  MONGODB_URI: 'mongodb://127.0.0.1:27017/prepio_test',
   CLIENT_URL: 'http://localhost:5173',
   LOG_LEVEL: 'silent',
   JWT_ACCESS_SECRET: 'test_access_secret_at_least_32_characters_long',
@@ -23,7 +23,7 @@ describe('API Health & Error Envelopes', () => {
     expect(res.headers['x-request-id']).toBeTruthy();
     expect(res.body.success).toBe(true);
     expect(res.body.data.status).toBe('ok');
-    expect(res.body.data.service).toBe('preppilot-api');
+    expect(res.body.data.service).toBe('prepio-api');
   });
 
   it('returns 503 when MongoDB is not connected on GET /api/v1/health/ready', async () => {

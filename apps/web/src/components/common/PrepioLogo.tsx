@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 
-export interface PrepPilotLogoProps {
+export interface PrepioLogoProps {
   /** Size of the square logo badge in pixels */
   size?: number;
   /** Border radius of the rounded-square badge */
@@ -12,7 +12,7 @@ export interface PrepPilotLogoProps {
  * Inspired by the Prepio wordmark's signature `o` with an upward-right growth arrow,
  * adapting automatically to the active color palette and Light/Dark mode.
  */
-export function PrepPilotLogo({ size = 34, radius = 10 }: PrepPilotLogoProps) {
+export function PrepioLogo({ size = 34, radius = 10 }: PrepioLogoProps) {
   const iconSize = Math.round(size * 0.68);
 
   return (

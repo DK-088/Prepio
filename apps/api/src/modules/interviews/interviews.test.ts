@@ -5,7 +5,7 @@ import { createApp } from '../../app.js';
 import { parseEnv } from '../../config/env.js';
 import { seedLearningContent } from '../../scripts/seed.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_interviews';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_interviews';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',

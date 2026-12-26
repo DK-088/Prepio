@@ -1,10 +1,10 @@
-# PrepPilot — Phase Plan Index
+# Prepio — Phase Plan Index
 
-> Source of truth: [PrepPilot_Coding_Agent_Blueprint.md](../../PrepPilot_Coding_Agent_Blueprint.md)  
+> Source of truth: [Prepio_Coding_Agent_Blueprint.md](../../Prepio_Coding_Agent_Blueprint.md)  
 > UI Design System: [ui-consistency.md](../ui-consistency.md)  
 > Architecture: Modular monolith (`Express` + `TypeScript` + `Mongoose` + `MongoDB`) and `React` + `Vite` + `TypeScript` + `MUI` in an `npm` workspaces monorepo.
 
-This directory breaks the PrepPilot blueprint into **10 actionable, sequential implementation phases**. Each phase ends with a runnable, tested increment and clear acceptance criteria.
+This directory breaks the Prepio blueprint into **10 actionable, sequential implementation phases**. Each phase ends with a runnable, tested increment and clear acceptance criteria.
 
 ---
 

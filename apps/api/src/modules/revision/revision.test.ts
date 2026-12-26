@@ -6,7 +6,7 @@ import { parseEnv } from '../../config/env.js';
 import { seedLearningContent } from '../../scripts/seed.js';
 import { calculateNextRevisionInterval } from './revisionScheduler.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_revision';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_revision';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',

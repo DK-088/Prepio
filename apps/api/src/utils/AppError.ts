@@ -1,4 +1,4 @@
-import type { ApiErrorDetail, ErrorCode } from '@preppilot/shared-types';
+import type { ApiErrorDetail, ErrorCode } from '@prepio/shared-types';
 
 export class AppError extends Error {
   public readonly statusCode: number;

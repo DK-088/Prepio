@@ -1,5 +1,5 @@
 {
-  "name": "@preppilot/web",
+  "name": "@prepio/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -16,8 +16,8 @@
     "@fullcalendar/react": "^7.2.0",
     "@monaco-editor/react": "^4.7.0",
     "@mui/material": "^6.4.3",
-    "@preppilot/shared-types": "*",
-    "@preppilot/validation": "*",
+    "@prepio/shared-types": "*",
+    "@prepio/validation": "*",
     "@tanstack/react-query": "^5.66.0",
     "@tiptap/extension-link": "^3.35.3",
     "@tiptap/pm": "^3.35.3",

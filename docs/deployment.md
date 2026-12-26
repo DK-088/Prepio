@@ -1,4 +1,4 @@
-# PrepPilot — Production Deployment & Operations Runbook
+# Prepio — Production Deployment & Operations Runbook
 
 ## 1. Environment Separation
 
@@ -59,11 +59,11 @@ Configure uptime alerting against `/api/v1/health/ready`.
 - **MongoDB Atlas:** Enable continuous/scheduled daily snapshots with at least 14–30 day retention.
 - **Self-managed backup (`mongodump`):**
   ```bash
-  mongodump --uri="$MONGODB_URI" --archive=preppilot-backup-$(date +%F).gz --gzip
+  mongodump --uri="$MONGODB_URI" --archive=prepio-backup-$(date +%F).gz --gzip
   ```
 - **Restore verification (test periodically against staging, never prod first):**
   ```bash
-  mongorestore --uri="$STAGING_MONGODB_URI" --archive=preppilot-backup-YYYY-MM-DD.gz --gzip --drop
+  mongorestore --uri="$STAGING_MONGODB_URI" --archive=prepio-backup-YYYY-MM-DD.gz --gzip --drop
   ```
 
 ## 6. Security Checklist Before Go-Live

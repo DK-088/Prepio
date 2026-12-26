@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express';
-import type { UserRole } from '@preppilot/shared-types';
+import type { UserRole } from '@prepio/shared-types';
 import { AppError } from '../utils/AppError.js';
 import { verifyAccessToken } from '../utils/tokens.js';
 import { UserModel } from '../modules/users/user.model.js';

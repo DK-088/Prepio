@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { analyticsActivityQuerySchema } from '@preppilot/validation';
+import { analyticsActivityQuerySchema } from '@prepio/validation';
 import { requireAuth } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import { sendSuccess } from '../../utils/apiResponse.js';

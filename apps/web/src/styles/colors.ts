@@ -1,7 +1,7 @@
-import type { ColorPaletteId, ResolvedThemeMode } from '@preppilot/shared-types';
+import type { ColorPaletteId, ResolvedThemeMode } from '@prepio/shared-types';
 
 /**
- * PrepPilot — Single Master Color File
+ * Prepio — Single Master Color File
  *
  * ALL raw hex and rgba color values used anywhere in the frontend MUST live here.
  * Feature components, pages, and third-party widgets consume either CSS custom

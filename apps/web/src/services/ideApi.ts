@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { CodeRunDTO, CodeSnippetDTO } from '@preppilot/shared-types';
-import type { CreateSnippetInput, RunCodeInput } from '@preppilot/validation';
+import type { CodeRunDTO, CodeSnippetDTO } from '@prepio/shared-types';
+import type { CreateSnippetInput, RunCodeInput } from '@prepio/validation';
 import { snackbar } from '../app/store/snackbarStore';
 import { ApiClientError, apiRequest } from './apiClient';
 

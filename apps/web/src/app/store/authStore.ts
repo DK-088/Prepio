@@ -5,7 +5,7 @@ import type {
   UserDTO,
   UserProfileDTO,
   WorkspaceDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { useThemeStore } from './themeStore';
 
 interface AuthState {

@@ -32,7 +32,7 @@ Establish a clean, type-safe `npm` workspaces monorepo with working frontend (`a
 ## 4. Target Directory Structure
 
 ```text
-preppilot/
+prepio/
 ├── apps/
 │   ├── api/
 │   │   ├── package.json
@@ -84,7 +84,7 @@ preppilot/
 ```env
 NODE_ENV=development
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/preppilot?replicaSet=rs0
+MONGODB_URI=mongodb://127.0.0.1:27017/prepio?replicaSet=rs0
 CLIENT_URL=http://localhost:5173
 LOG_LEVEL=debug
 ```
@@ -104,8 +104,8 @@ VITE_API_BASE_URL=http://localhost:5000/api/v1
 - [ ] Add `docker-compose.yml` for local MongoDB with single-node replica set healthcheck.
 
 ### Shared Packages
-- [ ] Scaffold `@preppilot/shared-types` with API envelope types, error codes, and pagination DTOs.
-- [ ] Scaffold `@preppilot/validation` with Zod helpers (`objectIdSchema`, `paginationQuerySchema`, `slugSchema`).
+- [ ] Scaffold `@prepio/shared-types` with API envelope types, error codes, and pagination DTOs.
+- [ ] Scaffold `@prepio/validation` with Zod helpers (`objectIdSchema`, `paginationQuerySchema`, `slugSchema`).
 
 ### Backend (`apps/api`)
 - [ ] Initialize Express + TypeScript with `helmet`, `cors` (locked to `CLIENT_URL`), JSON size limit, and Pino HTTP logging with request IDs.
@@ -122,7 +122,7 @@ VITE_API_BASE_URL=http://localhost:5000/api/v1
 
 ### Documentation & Tests
 - [ ] Add Supertest integration test for `GET /api/v1/health` and `404` envelope.
-- [ ] Add Vitest unit test for `@preppilot/validation` schemas.
+- [ ] Add Vitest unit test for `@prepio/validation` schemas.
 - [ ] Write root `README.md` with exact setup commands (all verified to exist).
 - [ ] Create `docs/implementation-status.md` tracking Phase 01 completion.
 

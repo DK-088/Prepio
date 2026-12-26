@@ -5,14 +5,14 @@ import type {
   NoteSummaryDTO,
   PaginationMeta,
   TipTapDoc,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import type {
   CreateNotebookInput,
   CreateNoteInput,
   NotesQueryInput,
   UpdateNotebookInput,
   UpdateNoteInput,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { TopicModel } from '../learning/topic.model.js';
 import { NotebookModel, type NotebookDoc } from './notebook.model.js';

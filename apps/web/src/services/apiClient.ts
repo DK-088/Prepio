@@ -1,4 +1,4 @@
-import type { ApiResponse, AuthSessionDTO } from '@preppilot/shared-types';
+import type { ApiResponse, AuthSessionDTO } from '@prepio/shared-types';
 import { useAuthStore } from '../app/store/authStore';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api/v1').replace(
@@ -29,7 +29,7 @@ export async function refreshAccessToken(): Promise<string | null> {
           credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
-            'X-Requested-With': 'PrepPilot',
+            'X-Requested-With': 'Prepio',
           },
         });
         if (!res.ok) {
@@ -67,7 +67,7 @@ export async function apiRequest<TData>(
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
-        'X-Requested-With': 'PrepPilot',
+        'X-Requested-With': 'Prepio',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...fetchInit.headers,
       },

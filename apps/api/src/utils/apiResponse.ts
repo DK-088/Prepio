@@ -1,5 +1,5 @@
 import type { Response } from 'express';
-import type { ApiErrorDetail, ApiSuccessResponse, ErrorCode } from '@preppilot/shared-types';
+import type { ApiErrorDetail, ApiSuccessResponse, ErrorCode } from '@prepio/shared-types';
 
 export function sendSuccess<TData, TMeta = Record<string, unknown>>(
   res: Response,

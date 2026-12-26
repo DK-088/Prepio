@@ -14,7 +14,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import type { DifficultyLevel, TopicProgressStatus } from '@preppilot/shared-types';
+import type { DifficultyLevel, TopicProgressStatus } from '@prepio/shared-types';
 import { ArrowRight, CheckCircle2, ChevronDown, Clock, RefreshCw } from 'lucide-react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { useLearningPath, usePathModules } from '../../services/learningApi';

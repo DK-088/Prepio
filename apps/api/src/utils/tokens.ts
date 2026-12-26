@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type { CookieOptions, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import type { SignOptions } from 'jsonwebtoken';
-import type { UserRole } from '@preppilot/shared-types';
+import type { UserRole } from '@prepio/shared-types';
 import { getEnv } from '../config/env.js';
 
 export const REFRESH_COOKIE_NAME = 'pp_refresh_token';

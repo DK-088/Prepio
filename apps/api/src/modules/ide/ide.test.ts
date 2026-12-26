@@ -6,7 +6,7 @@ import { parseEnv } from '../../config/env.js';
 import { setExecutionProviderForTests } from '../../services/execution/executionFactory.js';
 import { MockExecutionProvider } from '../../services/execution/MockExecutionProvider.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_ide';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_ide';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',
@@ -53,8 +53,8 @@ describe('IDE & Code Execution Tests', () => {
       parseEnv({
         NODE_ENV: 'production',
         PORT: '5000',
-        MONGODB_URI: 'mongodb://127.0.0.1:27017/preppilot_prod',
-        CLIENT_URL: 'https://preppilot.example.com',
+        MONGODB_URI: 'mongodb://127.0.0.1:27017/prepio_prod',
+        CLIENT_URL: 'https://prepio.example.com',
         JWT_ACCESS_SECRET: 'prod_access_secret_at_least_32_characters_long',
         JWT_REFRESH_SECRET: 'prod_refresh_secret_at_least_32_characters_long',
         EXECUTION_PROVIDER: 'mock',

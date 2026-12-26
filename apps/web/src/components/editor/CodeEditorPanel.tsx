@@ -21,7 +21,7 @@ export function CodeEditorPanel({
 
   const applyTheme = (monaco: Monaco) => {
     const colors = getMonacoColors(colorPalette, resolvedMode);
-    const themeName = `preppilot-${colorPalette}-${resolvedMode}`;
+    const themeName = `prepio-${colorPalette}-${resolvedMode}`;
     monaco.editor.defineTheme(themeName, {
       base: resolvedMode === 'dark' ? 'vs-dark' : 'vs',
       inherit: true,

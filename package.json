@@ -1,5 +1,5 @@
 {
-  "name": "preppilot",
+  "name": "prepio",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,17 +12,17 @@
     "npm": ">=10.0.0"
   },
   "scripts": {
-    "build:packages": "npm run build -w @preppilot/shared-types && npm run build -w @preppilot/validation",
-    "build": "npm run build:packages && npm run build -w @preppilot/api && npm run build -w @preppilot/web",
+    "build:packages": "npm run build -w @prepio/shared-types && npm run build -w @prepio/validation",
+    "build": "npm run build:packages && npm run build -w @prepio/api && npm run build -w @prepio/web",
     "dev": "npm run build:packages && concurrently -n api,web -c green,cyan \"npm run dev:api\" \"npm run dev:web\"",
-    "dev:api": "npm run dev -w @preppilot/api",
-    "dev:web": "npm run dev -w @preppilot/web",
+    "dev:api": "npm run dev -w @prepio/api",
+    "dev:web": "npm run dev -w @prepio/web",
     "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run build:packages && npm run test --workspaces --if-present",
-    "seed": "npm run build:packages && npm run seed -w @preppilot/api"
+    "seed": "npm run build:packages && npm run seed -w @prepio/api"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",

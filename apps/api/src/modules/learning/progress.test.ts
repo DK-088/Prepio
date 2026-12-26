@@ -6,7 +6,7 @@ import { parseEnv } from '../../config/env.js';
 import { seedLearningContent } from '../../scripts/seed.js';
 import { calculateTopicProgress } from './progressCalculator.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_progress';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_progress';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',

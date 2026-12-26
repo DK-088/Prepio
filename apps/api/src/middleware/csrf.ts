@@ -3,7 +3,7 @@ import { getEnv } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
 
 export const CSRF_HEADER_NAME = 'x-requested-with';
-export const CSRF_HEADER_VALUE = 'PrepPilot';
+export const CSRF_HEADER_VALUE = 'Prepio';
 
 export const verifyCsrfProtection: RequestHandler = (req, _res, next) => {
   const env = getEnv();

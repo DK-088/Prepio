@@ -1,5 +1,5 @@
-import type { UserPreferencesDTO, UserProfileDTO } from '@preppilot/shared-types';
-import type { UpdateProfileInput, UpdateSettingsInput } from '@preppilot/validation';
+import type { UserPreferencesDTO, UserProfileDTO } from '@prepio/shared-types';
+import type { UpdateProfileInput, UpdateSettingsInput } from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { toUserProfileDTO } from '../../utils/dtoMappers.js';
 import { UserModel } from './user.model.js';

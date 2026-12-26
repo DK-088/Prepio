@@ -1,11 +1,11 @@
-import type { CalendarTaskDTO, StudySessionDTO } from '@preppilot/shared-types';
+import type { CalendarTaskDTO, StudySessionDTO } from '@prepio/shared-types';
 import type {
   CalendarTaskQueryInput,
   CreateCalendarTaskInput,
   StartStudySessionInput,
   StopStudySessionInput,
   UpdateCalendarTaskInput,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { CalendarTaskModel, type CalendarTaskDoc } from './calendarTask.model.js';
 import { StudySessionModel, type StudySessionDoc } from './studySession.model.js';

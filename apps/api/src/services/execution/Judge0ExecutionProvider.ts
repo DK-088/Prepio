@@ -1,4 +1,4 @@
-import type { CodeRunStatus } from '@preppilot/shared-types';
+import type { CodeRunStatus } from '@prepio/shared-types';
 import { AppError } from '../../utils/AppError.js';
 import {
   truncateOutput,

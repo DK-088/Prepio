@@ -12,7 +12,7 @@ import {
   PROGRESS_ACTIVITY_WEIGHTS,
   type LearningProgressDTO,
   type TopicActivityKey,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { useUpdateTopicProgress } from '../../services/progressApi';
 
 const ACTIVITY_LABELS: Array<{ key: TopicActivityKey; label: string }> = [

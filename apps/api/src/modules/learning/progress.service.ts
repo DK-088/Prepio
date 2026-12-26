@@ -2,8 +2,8 @@ import type {
   EnrollmentDTO,
   LearningProgressDTO,
   PathProgressSummaryDTO,
-} from '@preppilot/shared-types';
-import type { ProgressQueryInput, UpdateTopicProgressInput } from '@preppilot/validation';
+} from '@prepio/shared-types';
+import type { ProgressQueryInput, UpdateTopicProgressInput } from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { LearningEnrollmentModel, type LearningEnrollmentDoc } from './learningEnrollment.model.js';
 import { LearningPathModel } from './learningPath.model.js';

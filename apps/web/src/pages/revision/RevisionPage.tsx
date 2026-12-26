@@ -15,7 +15,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import type { RevisionRating, RevisionTaskDTO } from '@preppilot/shared-types';
+import type { RevisionRating, RevisionTaskDTO } from '@prepio/shared-types';
 import { RefreshCw, SkipForward } from 'lucide-react';
 import { useCompleteRevision, useRevisions, useSkipRevision } from '../../services/dashboardApi';
 

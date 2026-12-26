@@ -6,7 +6,7 @@ import type {
   TopicDetailDTO,
   TopicPageDTO,
   TopicSummaryDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { AppError } from '../../utils/AppError.js';
 import { LearningPathModel, type LearningPathDoc } from './learningPath.model.js';
 import { LessonModel, type LessonDoc } from './lesson.model.js';

@@ -1,4 +1,4 @@
-# PrepPilot — Multi-Palette Theme System Plan (Light & Dark)
+# Prepio — Multi-Palette Theme System Plan (Light & Dark)
 
 > **Goal:** Add a **Color Palette selector** in **Settings → Appearance** supporting **13 curated themes** (current **Forest Green** default + the **12 requested palettes**), each with full **Light**, **Dark**, and **System** mode parity.  
 > **Single Master File Rule:** Every raw hex / `rgba` color value continues to live **exclusively** inside `apps/web/src/styles/colors.ts`.
@@ -10,7 +10,7 @@
 Each requested palette defines **8 core Light tokens** in order:
 1. `sidebarBg` · 2. `sidebarHover` · 3. `primary` · 4. `accent` · 5. `canvas` · 6. `surface` · 7. `textPrimary` · 8. `textSecondary`
 
-### A. Default (Current PrepPilot Theme)
+### A. Default (Current Prepio Theme)
 
 | ID | Name | Sidebar | Hover | Primary | Accent | Canvas | Surface | Text Primary | Text Secondary |
 |---|---|---|---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ Every palette automatically generates a cohesive Dark Mode inside `colors.ts` (n
   - Export `buildPaletteTokens(paletteId: ColorPaletteId, mode: ResolvedThemeMode)` returning complete light/dark token sets (surfaces, sidebar active gradient & bar, code blocks, charts, progress track, status pills, shadows).
   - Export `getMonacoColors(paletteId, mode)` and `getFullCalendarColors(paletteId, mode)`.
 - `apps/web/src/styles/theme.ts`:
-  - Change signature to `createPrepPilotTheme(mode: ResolvedThemeMode, paletteId: ColorPaletteId)`.
+  - Change signature to `createPrepioTheme(mode: ResolvedThemeMode, paletteId: ColorPaletteId)`.
   - Inject all `--pp-*` CSS variables dynamically whenever **either** `mode` or `paletteId` changes.
 - `apps/web/src/app/store/themeStore.ts`:
   - Store `colorPalette` alongside `preference` (`light | dark | system`) and `resolvedMode`.
@@ -83,7 +83,7 @@ Every palette automatically generates a cohesive Dark Mode inside `colors.ts` (n
 - `apps/web/index.html`:
   - Update pre-hydration inline script to set both `data-theme` and `data-palette`.
 - `apps/web/src/app/providers/AppProviders.tsx`:
-  - Pass both `resolvedMode` and `colorPalette` to `createPrepPilotTheme(resolvedMode, colorPalette)`.
+  - Pass both `resolvedMode` and `colorPalette` to `createPrepioTheme(resolvedMode, colorPalette)`.
 - `apps/web/src/pages/settings/SettingsPage.tsx`:
   - Keep the **Mode** selector (`Light`, `Dark`, `System`).
   - Add a **Color Palette** section grouped into:

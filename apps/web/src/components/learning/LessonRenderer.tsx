@@ -11,7 +11,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import type { LessonContentBlock } from '@preppilot/shared-types';
+import type { LessonContentBlock } from '@prepio/shared-types';
 import { AlertTriangle, ExternalLink, Info, Lightbulb } from 'lucide-react';
 import { CodeBlock } from './CodeBlock';
 

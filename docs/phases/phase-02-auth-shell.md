@@ -23,7 +23,7 @@ Implement secure registration, login, access/refresh token rotation, logout/revo
   - **Access token:** Short-lived JWT (`15m`), signed with `JWT_ACCESS_SECRET`, minimal claims (`sub`, `wid`, `role`). Returned in JSON response and stored **in memory** (Zustand) — not `localStorage`.
   - **Refresh token:** Random opaque 64-byte token (or JWT signed with `JWT_REFRESH_SECRET`), hashed with SHA-256 before storing in `refreshTokens`. Sent via `HttpOnly`, `SameSite=Lax`, `Path=/api/v1/auth` cookie (`Secure: true` when `NODE_ENV=production`).
   - **Rotation & reuse detection:** `POST /auth/refresh` revokes the used token and issues a new one in the same `familyId`. If an already-revoked token is replayed, revoke the entire `familyId`.
-- **CSRF protection:** Verify `Origin` matches `CLIENT_URL` on cookie-authenticated auth mutations (`POST /auth/refresh`, `POST /auth/logout`) and require a custom header (e.g., `X-Requested-With: PrepPilot`).
+- **CSRF protection:** Verify `Origin` matches `CLIENT_URL` on cookie-authenticated auth mutations (`POST /auth/refresh`, `POST /auth/logout`) and require a custom header (e.g., `X-Requested-With: Prepio`).
 - **Disabled account enforcement:** Auth middleware loads user status (or validates against DB) so `status: "disabled"` blocks requests immediately, not after token TTL.
 - **Transaction on register:** Create `user` + `userProfile` + personal `workspace` + `workspaceMember` (`role: "owner"`) inside a MongoDB transaction (uses the replica set from Phase 01).
 - **Avoid email enumeration:** Return a generic message on invalid credentials (`INVALID_CREDENTIALS` / `401`). On duplicate registration return `409 CONFLICT` only if acceptable for private app, or clearly note policy in `docs/security.md`.

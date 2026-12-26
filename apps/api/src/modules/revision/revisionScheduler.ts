@@ -1,4 +1,4 @@
-import type { RevisionRating } from '@preppilot/shared-types';
+import type { RevisionRating } from '@prepio/shared-types';
 
 const BASE_INTERVALS: Record<RevisionRating, number> = {
   difficult: 1,

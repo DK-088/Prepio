@@ -9,7 +9,7 @@ import { LessonModel } from './lesson.model.js';
 import { ModuleModel } from './module.model.js';
 import { TopicModel } from './topic.model.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_learning';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_learning';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',

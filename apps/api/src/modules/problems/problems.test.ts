@@ -7,7 +7,7 @@ import { seedLearningContent } from '../../scripts/seed.js';
 import type { CodeExecutionProvider } from '../../services/execution/CodeExecutionProvider.js';
 import { setExecutionProviderForTests } from '../../services/execution/executionFactory.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_problems';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_problems';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',

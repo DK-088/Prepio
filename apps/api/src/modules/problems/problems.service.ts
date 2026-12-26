@@ -7,8 +7,8 @@ import type {
   SubmissionDTO,
   SubmissionStatus,
   UserProblemStatus,
-} from '@preppilot/shared-types';
-import type { ProblemQueryInput, SubmitCodeInput } from '@preppilot/validation';
+} from '@prepio/shared-types';
+import type { ProblemQueryInput, SubmitCodeInput } from '@prepio/validation';
 import { getExecutionProvider } from '../../services/execution/executionFactory.js';
 import { AppError } from '../../utils/AppError.js';
 import { updateTopicProgress } from '../learning/progress.service.js';

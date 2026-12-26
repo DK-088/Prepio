@@ -6,7 +6,7 @@ import type {
   GlobalSearchResultDTO,
   RevisionRating,
   RevisionTaskDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { snackbar } from '../app/store/snackbarStore';
 import { ApiClientError, apiRequest } from './apiClient';
 

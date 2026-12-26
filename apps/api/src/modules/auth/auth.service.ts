@@ -3,8 +3,8 @@ import mongoose from 'mongoose';
 import type {
   AuthSessionDTO,
   CurrentUserDTO,
-} from '@preppilot/shared-types';
-import type { LoginInput, RegisterInput } from '@preppilot/validation';
+} from '@prepio/shared-types';
+import type { LoginInput, RegisterInput } from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { toUserDTO, toUserProfileDTO, toWorkspaceDTO } from '../../utils/dtoMappers.js';
 import { hashPassword, verifyPassword } from '../../utils/password.js';

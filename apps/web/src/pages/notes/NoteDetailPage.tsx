@@ -12,7 +12,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import type { TipTapDoc } from '@preppilot/shared-types';
+import type { TipTapDoc } from '@prepio/shared-types';
 import { ArrowLeft, Star, Trash2 } from 'lucide-react';
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 import { snackbar } from '../../app/store/snackbarStore';

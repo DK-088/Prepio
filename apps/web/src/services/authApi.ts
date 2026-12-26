@@ -3,13 +3,13 @@ import type {
   CurrentUserDTO,
   UserPreferencesDTO,
   UserProfileDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import type {
   LoginInput,
   RegisterInput,
   UpdateProfileInput,
   UpdateSettingsInput,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { apiRequest } from './apiClient';
 
 export const authApi = {

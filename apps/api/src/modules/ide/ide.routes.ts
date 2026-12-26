@@ -7,7 +7,7 @@ import {
   snippetsQuerySchema,
   updateSnippetSchema,
   z,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { requireAuth } from '../../middleware/auth.js';
 import { codeExecutionRateLimiter } from '../../middleware/rateLimit.js';
 import { validate } from '../../middleware/validate.js';

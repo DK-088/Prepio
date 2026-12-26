@@ -3,7 +3,7 @@ import type {
   LearningPathDTO,
   ModuleWithTopicsDTO,
   TopicPageDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { apiRequest } from './apiClient';
 
 export const learningApi = {

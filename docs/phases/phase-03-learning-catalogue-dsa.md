@@ -18,7 +18,7 @@ Build the content catalogue (`learningPaths`, `modules`, `topics`, `lessons`), a
 
 ## 3. Key Design Decisions
 
-- **Content source format:** Version-controlled JSON files under `content/<path-slug>/` validated by `@preppilot/validation` before upserting into MongoDB by stable slug.
+- **Content source format:** Version-controlled JSON files under `content/<path-slug>/` validated by `@prepio/validation` before upserting into MongoDB by stable slug.
 - **Slug routing fix:** Resolve Blueprint §7.1 vs. §9.8 mismatch by using:
   - Frontend route: `/learn/:pathSlug/:topicSlug` (and `/roadmaps/:pathSlug`).
   - API slug endpoint: `GET /api/v1/learning-paths/:pathSlug/topics/:topicSlug` (returns topic + lessons + parent path/module breadcrumbs).

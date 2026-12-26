@@ -20,7 +20,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import type { CodeRunDTO } from '@preppilot/shared-types';
+import type { CodeRunDTO } from '@prepio/shared-types';
 import { Play, RotateCcw, Save, Trash2 } from 'lucide-react';
 import { snackbar } from '../../app/store/snackbarStore';
 import { CodeEditorPanel } from '../../components/editor/CodeEditorPanel';

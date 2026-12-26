@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../app.js';
 import { parseEnv } from '../../config/env.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_notes';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_notes';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',

@@ -1,5 +1,5 @@
 {
-  "name": "@preppilot/api",
+  "name": "@prepio/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "seed": "tsx src/scripts/seed.ts"
   },
   "dependencies": {
-    "@preppilot/shared-types": "*",
-    "@preppilot/validation": "*",
+    "@prepio/shared-types": "*",
+    "@prepio/validation": "*",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",

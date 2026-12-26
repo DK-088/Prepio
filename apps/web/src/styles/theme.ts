@@ -1,8 +1,8 @@
 import { createTheme } from '@mui/material/styles';
-import type { ColorPaletteId, ResolvedThemeMode } from '@preppilot/shared-types';
+import type { ColorPaletteId, ResolvedThemeMode } from '@prepio/shared-types';
 import { getPaletteTokens } from './colors';
 
-export const createPrepPilotTheme = (
+export const createPrepioTheme = (
   mode: ResolvedThemeMode,
   paletteId: ColorPaletteId = 'forest-green',
 ) => {

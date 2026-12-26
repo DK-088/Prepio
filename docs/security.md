@@ -1,4 +1,4 @@
-# PrepPilot — Security Baseline
+# Prepio — Security Baseline
 
 ## Authentication & Sessions (Phase 02)
 
@@ -8,7 +8,7 @@
   - Delivered via `HttpOnly`, `SameSite=Lax`, `Path=/api/v1/auth` cookies (`Secure: true` in production).
   - Rotated on every `/auth/refresh` call.
   - **Reuse detection:** Replaying an already-revoked token immediately revokes the entire `familyId`.
-- **CSRF defense:** Cookie-authenticated auth mutations (`POST /auth/refresh`, `POST /auth/logout`) require the custom header `X-Requested-With: PrepPilot` and validate `Origin` against `CLIENT_URL`.
+- **CSRF defense:** Cookie-authenticated auth mutations (`POST /auth/refresh`, `POST /auth/logout`) require the custom header `X-Requested-With: Prepio` and validate `Origin` against `CLIENT_URL`.
 - **Disabled accounts:** `requireAuth` checks `user.status === 'active'` and workspace membership in MongoDB on every protected request.
 - **Rate limiting:** `express-rate-limit` limits login and registration attempts (20 requests / 15 min window per IP).
 - **Log redaction:** Pino redacts `authorization`, `cookie`, `set-cookie`, passwords, tokens, and API keys.

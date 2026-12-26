@@ -5,13 +5,13 @@ import type {
   NoteDetailDTO,
   NoteSummaryDTO,
   PaginationMeta,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import type {
   CreateNotebookInput,
   CreateNoteInput,
   UpdateNotebookInput,
   UpdateNoteInput,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { useAuthStore } from '../app/store/authStore';
 import { snackbar } from '../app/store/snackbarStore';
 import { API_BASE_URL, ApiClientError, apiRequest } from './apiClient';
@@ -60,7 +60,7 @@ export const notesApi = {
       credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
-        'X-Requested-With': 'PrepPilot',
+        'X-Requested-With': 'Prepio',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });

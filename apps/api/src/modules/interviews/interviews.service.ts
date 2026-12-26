@@ -4,7 +4,7 @@ import type {
   MockInterviewDTO,
   QuizAttemptDTO,
   QuizResultDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { AppError } from '../../utils/AppError.js';
 import { InterviewQuestionModel } from './interviewQuestion.model.js';
 import { MockInterviewModel, type MockInterviewDoc } from './mockInterview.model.js';

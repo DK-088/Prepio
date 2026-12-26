@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build:packages && npm run build -w @preppilot/web",
+  "buildCommand": "npm run build:packages && npm run build -w @prepio/web",
   "outputDirectory": "apps/web/dist",
   "rewrites": [
     {

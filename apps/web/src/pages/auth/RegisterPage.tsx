@@ -11,13 +11,13 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { registerSchema } from '@preppilot/validation';
+import { registerSchema } from '@prepio/validation';
 import { Moon, Sun } from 'lucide-react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../app/store/authStore';
 import { snackbar } from '../../app/store/snackbarStore';
 import { useThemeStore } from '../../app/store/themeStore';
-import { PrepPilotLogo } from '../../components/common/PrepPilotLogo';
+import { PrepioLogo } from '../../components/common/PrepioLogo';
 import { ApiClientError } from '../../services/apiClient';
 import { authApi } from '../../services/authApi';
 
@@ -110,7 +110,7 @@ export function RegisterPage() {
         <CardContent>
           <Stack spacing={3} component="form" onSubmit={handleSubmit} noValidate>
             <Stack spacing={1} alignItems="center" textAlign="center">
-              <PrepPilotLogo size={42} radius={12} />
+              <PrepioLogo size={42} radius={12} />
               <Typography variant="h1" sx={{ fontSize: '1.4rem' }}>
                 Create your account
               </Typography>

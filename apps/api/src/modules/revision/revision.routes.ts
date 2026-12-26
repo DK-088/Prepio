@@ -4,7 +4,7 @@ import {
   createRevisionTaskSchema,
   idParamSchema,
   revisionQuerySchema,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { requireAuth } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import { sendSuccess } from '../../utils/apiResponse.js';

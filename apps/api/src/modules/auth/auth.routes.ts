@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { loginSchema, registerSchema } from '@preppilot/validation';
+import { loginSchema, registerSchema } from '@prepio/validation';
 import { requireAuth } from '../../middleware/auth.js';
 import { verifyCsrfProtection } from '../../middleware/csrf.js';
 import { authRateLimiter } from '../../middleware/rateLimit.js';

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import type { GlobalSearchResultDTO } from '@preppilot/shared-types';
-import { globalSearchQuerySchema } from '@preppilot/validation';
+import type { GlobalSearchResultDTO } from '@prepio/shared-types';
+import { globalSearchQuerySchema } from '@prepio/validation';
 import { requireAuth } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import { sendSuccess } from '../../utils/apiResponse.js';

@@ -5,7 +5,7 @@ import { createApp } from '../../app.js';
 import { parseEnv } from '../../config/env.js';
 import { UserModel } from '../users/user.model.js';
 
-const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/preppilot_test_auth';
+const TEST_MONGO_URI = 'mongodb://127.0.0.1:27017/prepio_test_auth';
 
 const testEnv = parseEnv({
   NODE_ENV: 'test',
@@ -115,7 +115,7 @@ describe('Auth & Users Integration Tests', () => {
     const rotated = await request(app)
       .post('/api/v1/auth/refresh')
       .set('Cookie', cookie1)
-      .set('X-Requested-With', 'PrepPilot');
+      .set('X-Requested-With', 'Prepio');
     expect(rotated.status).toBe(200);
     const cookie2 = extractRefreshCookie(rotated.headers['set-cookie'])!;
     expect(cookie2).toBeTruthy();
@@ -125,13 +125,13 @@ describe('Auth & Users Integration Tests', () => {
     const replay = await request(app)
       .post('/api/v1/auth/refresh')
       .set('Cookie', cookie1)
-      .set('X-Requested-With', 'PrepPilot');
+      .set('X-Requested-With', 'Prepio');
     expect(replay.status).toBe(401);
 
     const afterReplay = await request(app)
       .post('/api/v1/auth/refresh')
       .set('Cookie', cookie2)
-      .set('X-Requested-With', 'PrepPilot');
+      .set('X-Requested-With', 'Prepio');
     expect(afterReplay.status).toBe(401);
   });
 
@@ -165,13 +165,13 @@ describe('Auth & Users Integration Tests', () => {
     const logoutRes = await request(app)
       .post('/api/v1/auth/logout')
       .set('Cookie', cookie)
-      .set('X-Requested-With', 'PrepPilot');
+      .set('X-Requested-With', 'Prepio');
     expect(logoutRes.status).toBe(200);
 
     const refreshRes = await request(app)
       .post('/api/v1/auth/refresh')
       .set('Cookie', cookie)
-      .set('X-Requested-With', 'PrepPilot');
+      .set('X-Requested-With', 'Prepio');
     expect(refreshRes.status).toBe(401);
   });
 

@@ -22,7 +22,7 @@ import type {
   MockInterviewType,
   QuizAttemptDTO,
   QuizResultDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { Eye, Plus, Trash2 } from 'lucide-react';
 import { snackbar } from '../../app/store/snackbarStore';
 import { ApiClientError } from '../../services/apiClient';

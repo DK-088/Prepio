@@ -1,10 +1,10 @@
-import type { CodeRunDTO, CodeSnippetDTO, PaginationMeta } from '@preppilot/shared-types';
+import type { CodeRunDTO, CodeSnippetDTO, PaginationMeta } from '@prepio/shared-types';
 import type {
   CreateSnippetInput,
   RunCodeInput,
   SnippetsQueryInput,
   UpdateSnippetInput,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { getExecutionProvider } from '../../services/execution/executionFactory.js';
 import { CodeRunModel, type CodeRunDoc } from './codeRun.model.js';

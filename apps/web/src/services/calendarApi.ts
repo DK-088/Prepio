@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { CalendarTaskDTO, StudySessionDTO } from '@preppilot/shared-types';
+import type { CalendarTaskDTO, StudySessionDTO } from '@prepio/shared-types';
 import type {
   CreateCalendarTaskInput,
   StartStudySessionInput,
   UpdateCalendarTaskInput,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { snackbar } from '../app/store/snackbarStore';
 import { ApiClientError, apiRequest } from './apiClient';
 

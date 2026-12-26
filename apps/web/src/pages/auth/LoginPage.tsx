@@ -11,7 +11,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { loginSchema } from '@preppilot/validation';
+import { loginSchema } from '@prepio/validation';
 import { Moon, Sun } from 'lucide-react';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../app/store/authStore';

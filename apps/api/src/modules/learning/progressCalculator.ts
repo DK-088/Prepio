@@ -3,7 +3,7 @@ import {
   type TopicActivities,
   type TopicActivityKey,
   type TopicProgressStatus,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 
 const ACTIVITY_KEYS = Object.keys(PROGRESS_ACTIVITY_WEIGHTS) as TopicActivityKey[];
 

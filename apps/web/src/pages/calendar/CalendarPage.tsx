@@ -28,7 +28,7 @@ import type {
   CalendarTaskDTO,
   CalendarTaskPriority,
   CalendarTaskType,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { CheckCircle2, Play, Plus, Square, Trash2 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { snackbar } from '../../app/store/snackbarStore';

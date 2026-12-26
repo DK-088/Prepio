@@ -1,9 +1,9 @@
 import type { RequestHandler } from 'express';
-import type { HealthStatusDTO, ReadinessStatusDTO } from '@preppilot/shared-types';
+import type { HealthStatusDTO, ReadinessStatusDTO } from '@prepio/shared-types';
 import { getDatabaseState } from '../../config/db.js';
 import { sendSuccess } from '../../utils/apiResponse.js';
 
-const SERVICE_NAME = 'preppilot-api';
+const SERVICE_NAME = 'prepio-api';
 const SERVICE_VERSION = '0.1.0';
 
 export const getHealth: RequestHandler = (_req, res) => {

@@ -9,7 +9,7 @@ import {
   seedProblemSchema,
   seedTopicSchema,
   z,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { connectDatabase, disconnectDatabase } from '../config/db.js';
 import { getEnv } from '../config/env.js';
 import { logger } from '../config/logger.js';

@@ -1,10 +1,10 @@
-# PrepPilot — UI Consistency & Design System Specification
+# Prepio — UI Consistency & Design System Specification
 
-> **Purpose:** Single source of truth for PrepPilot's visual identity, **Light & Dark theme system**, layout structure, component styling, and page-level consistency.  
+> **Purpose:** Single source of truth for Prepio's visual identity, **Light & Dark theme system**, layout structure, component styling, and page-level consistency.  
 > **Reference Aesthetic:** Calm, organic **forest-green & warm-neutral learning workspace** (deep forest sidebar, soft mist canvas, crisp rounded cards, emerald data charts, warm gold active highlights, and a single forest-green spotlight card).  
 > **Theme Support:** Full parity across **Light**, **Dark**, and **System** (`prefers-color-scheme`) modes — synced with `userProfiles.preferences.theme`.  
 > **Stack Alignment:** React + TypeScript + Material UI (MUI) + Recharts + Monaco Editor + TipTap + FullCalendar + `lucide-react`.  
-> **Blueprint Alignment:** Follows [PrepPilot_Coding_Agent_Blueprint.md](../PrepPilot_Coding_Agent_Blueprint.md) §7, §17.
+> **Blueprint Alignment:** Follows [Prepio_Coding_Agent_Blueprint.md](../Prepio_Coding_Agent_Blueprint.md) §7, §17.
 
 ---
 
@@ -155,7 +155,7 @@
 
 ### 6.1 Persistent Left Sidebar (`var(--pp-sidebar-bg)`)
 - **Width:** `240px` desktop (`236px–248px`), `264px` mobile drawer.
-- **Brand Header (`68px`):** Rounded emerald mark (`32px × 32px`, `10px` radius, `var(--pp-accent-emerald)`) + crisp `PrepPilot` wordmark (`17px`, `var(--pp-sidebar-text)`).
+- **Brand Header (`68px`):** Rounded emerald mark (`32px × 32px`, `10px` radius, `var(--pp-accent-emerald)`) + crisp `Prepio` wordmark (`17px`, `var(--pp-sidebar-text)`).
 - **Nav Grouping:**
   - **Main Menu:** `Dashboard`, `Learning Roadmaps`, `Study Calendar`, `Coding Practice`, `Online IDE`, `My Notes`
   - **Review & Growth:** `Revision Center`, `Analytics` *(hide or label `Soon` for `Interviews` until Phase 10; no dead buttons)*
@@ -221,7 +221,7 @@
 
 ### 7.7 Global Snackbar & Validation Feedback
 
-PrepPilot uses **one global Snackbar system** mounted once in `AppProviders`:
+Prepio uses **one global Snackbar system** mounted once in `AppProviders`:
 
 - **Store & helper:** `apps/web/src/app/store/snackbarStore.ts` (Zustand queue + imperative `snackbar` API).
 - **UI host:** `apps/web/src/components/common/GlobalSnackbar.tsx` (MUI `Snackbar` + `Alert` styled strictly with `var(--pp-status-*-bg/text/border)` and `lucide-react` icons).
@@ -245,7 +245,7 @@ PrepPilot uses **one global Snackbar system** mounted once in `AppProviders`:
 
 | Library | Light Mode | Dark Mode |
 |---|---|---|
-| **Monaco Editor** | Custom `preppilot-light` theme: editor bg `#FFFFFF`, gutter `#F6F8F5`, line highlight `#EFF4EE`, forest/emerald token highlights | Custom `preppilot-dark` theme: editor bg `#0D1410`, gutter `#131C16`, line highlight `#1A271F`, soft mint/gold/sage syntax tokens |
+| **Monaco Editor** | Custom `prepio-light` theme: editor bg `#FFFFFF`, gutter `#F6F8F5`, line highlight `#EFF4EE`, forest/emerald token highlights | Custom `prepio-dark` theme: editor bg `#0D1410`, gutter `#131C16`, line highlight `#1A271F`, soft mint/gold/sage syntax tokens |
 | **TipTap Editor** | `var(--pp-bg-surface)` editor, `var(--pp-border-default)` table lines, `var(--pp-code-bg)` code blocks, emerald links (`#1A7544`) | Same tokens auto-adapt; ensure link color `#74DB9F` and blockquote border `#35483A` |
 | **FullCalendar** | Override `--fc-border-color`, `--fc-page-bg-color`, `--fc-today-bg-color` (`#F1F5F0`), `--fc-button-active-bg-color` (`#3E5935`) | Override `--fc-border-color: #28372C`, `--fc-page-bg-color: #17211A`, `--fc-today-bg-color: #1E2D22`, `--fc-neutral-bg-color: #1E2B21`, text `#EDF2ED` |
 | **Recharts** | Use `--pp-chart-series-*`, `--pp-chart-grid`, `--pp-text-tertiary` ticks, custom Tooltip component | Automatically switches when reading active MUI theme / CSS variables |
@@ -256,13 +256,13 @@ PrepPilot uses **one global Snackbar system** mounted once in `AppProviders`:
 
 | Page | Layout Pattern |
 |---|---|
-| **Login / Register** | Centered card (`max-width: 440px`, `20px` radius) over `var(--pp-backdrop-auth)` with PrepPilot logo above form + subtle theme toggle corner button. |
+| **Login / Register** | Centered card (`max-width: 440px`, `20px` radius) over `var(--pp-backdrop-auth)` with Prepio logo above form + subtle theme toggle corner button. |
 | **Dashboard (`/dashboard`)** | 5 KPI cards → 2 equal Recharts cards (`Weekly Study Activity`, `Problems & Topics Progress`) → 68/32 row (`Today's Tasks & Recent Activity` table + inverted Spotlight card). |
 | **Roadmaps (`/roadmaps`)** | 2–3 col grid of Path cards with icon badge, level/effort pills, linear emerald progress bar (`--pp-progress-track`), and `Continue` / `Enroll` button. |
 | **Path Detail (`/roadmaps/:pathSlug`)** | Summary header card + expandable Module cards containing ordered Topic rows (status pill, difficulty pill, minutes, `Open`). |
 | **Topic Learning (`/learn/:pathSlug/:topicSlug`)** | Wide Lesson reader card (`max-width: 80ch`, `var(--pp-code-bg)` code blocks) + sticky right rail (`Topic Progress` checklist + `Add Note` / `Schedule` / `Practice` links). |
 | **Notes (`/notes`, `/notes/:noteId`)** | 3-pane desktop flow: Notebook filter list + searchable Note list + TipTap editor with quiet toolbar, tags, favorite star, and autosave pill. |
-| **Online IDE (`/ide`)** | Split-pane cards: Monaco (`preppilot-light`/`dark`) left + `Stdin / Output / Errors / Snippets` tabbed card right; toolbar with `Run`, `Save`, `Reset`, `Settings`. |
+| **Online IDE (`/ide`)** | Split-pane cards: Monaco (`prepio-light`/`dark`) left + `Stdin / Output / Errors / Snippets` tabbed card right; toolbar with `Run`, `Save`, `Reset`, `Settings`. |
 | **Coding Practice (`/practice`)** | Data Table Card with search + filter pills (`Topic`, `Difficulty`, `Status`), status/difficulty pills, and `Solve` action pill. |
 | **Problem Detail (`/practice/:problemSlug`)** | Split-pane: Description/Hints/Editorial/Submissions left + Monaco & Run/Submit tray right (`Submit` = primary emerald, `Run` = outlined). |
 | **Study Calendar (`/calendar`)** | Theme-synced FullCalendar card + right-side `Overdue & Unscheduled` card; pastel event pills mapped by task type. |
@@ -278,10 +278,10 @@ PrepPilot uses **one global Snackbar system** mounted once in `AppProviders`:
 
 ```ts
 import { createTheme } from '@mui/material/styles';
-import type { ResolvedThemeMode } from '@preppilot/shared-types';
+import type { ResolvedThemeMode } from '@prepio/shared-types';
 import { COLOR_PALETTE } from './colors';
 
-export const createPrepPilotTheme = (mode: ResolvedThemeMode) => {
+export const createPrepioTheme = (mode: ResolvedThemeMode) => {
   const t = COLOR_PALETTE[mode];
 
   return createTheme({

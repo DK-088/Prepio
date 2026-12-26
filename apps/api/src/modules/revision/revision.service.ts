@@ -1,5 +1,5 @@
-import type { RevisionTaskDTO } from '@preppilot/shared-types';
-import type { CompleteRevisionTaskInput, CreateRevisionTaskInput } from '@preppilot/validation';
+import type { RevisionTaskDTO } from '@prepio/shared-types';
+import type { CompleteRevisionTaskInput, CreateRevisionTaskInput } from '@prepio/validation';
 import { AppError } from '../../utils/AppError.js';
 import { LearningPathModel } from '../learning/learningPath.model.js';
 import { TopicModel } from '../learning/topic.model.js';

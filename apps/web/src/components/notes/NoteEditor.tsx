@@ -3,7 +3,7 @@ import { Box, Divider, IconButton, Stack, Tooltip } from '@mui/material';
 import Link from '@tiptap/extension-link';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import type { TipTapDoc } from '@preppilot/shared-types';
+import type { TipTapDoc } from '@prepio/shared-types';
 import {
   Bold,
   Code,

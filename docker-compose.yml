@@ -1,13 +1,13 @@
 services:
   mongodb:
     image: mongo:7.0
-    container_name: preppilot-mongodb
+    container_name: prepio-mongodb
     restart: unless-stopped
     command: ['--replSet', 'rs0', '--bind_ip_all']
     ports:
       - '27017:27017'
     volumes:
-      - preppilot_mongo_data:/data/db
+      - prepio_mongo_data:/data/db
     healthcheck:
       test:
         [
@@ -20,4 +20,4 @@ services:
       start_period: 15s
 
 volumes:
-  preppilot_mongo_data:
+  prepio_mongo_data:

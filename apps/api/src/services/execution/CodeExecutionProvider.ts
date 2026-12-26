@@ -1,4 +1,4 @@
-import type { CodeRunStatus, ExecutionLanguage } from '@preppilot/shared-types';
+import type { CodeRunStatus, ExecutionLanguage } from '@prepio/shared-types';
 
 export const MAX_OUTPUT_CHARS = 64 * 1024; // 64 KB
 

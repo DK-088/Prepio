@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Expand PrepPilot with **interview preparation modules** (question bank, MCQ quizzes, timed assessments, mock interview tracking), run the **full end-to-end test suite** and **security review**, and prepare **production deployment, backups, monitoring, and operational documentation**.
+Expand Prepio with **interview preparation modules** (question bank, MCQ quizzes, timed assessments, mock interview tracking), run the **full end-to-end test suite** and **security review**, and prepare **production deployment, backups, monitoring, and operational documentation**.
 
 ## 2. Scope & Non-Goals
 

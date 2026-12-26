@@ -6,7 +6,7 @@ import {
   slugSchema,
 } from './index.js';
 
-describe('@preppilot/validation', () => {
+describe('@prepio/validation', () => {
   it('accepts valid ObjectIds and rejects invalid ones', () => {
     expect(objectIdSchema.safeParse('507f1f77bcf86cd799439011').success).toBe(true);
     expect(objectIdSchema.safeParse('not-an-id').success).toBe(false);

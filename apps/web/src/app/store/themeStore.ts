@@ -4,7 +4,7 @@ import {
   type ColorPaletteId,
   type ResolvedThemeMode,
   type ThemePreference,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 
 const MODE_STORAGE_KEY = 'pp-theme-preference';
 const PALETTE_STORAGE_KEY = 'pp-color-palette';

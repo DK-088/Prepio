@@ -3,7 +3,7 @@ import type {
   DailyActivityPoint,
   DashboardSummaryDTO,
   PathAnalyticsDTO,
-} from '@preppilot/shared-types';
+} from '@prepio/shared-types';
 import { CalendarTaskModel } from '../calendar/calendarTask.model.js';
 import { StudySessionModel } from '../calendar/studySession.model.js';
 import { LearningEnrollmentModel } from '../learning/learningEnrollment.model.js';

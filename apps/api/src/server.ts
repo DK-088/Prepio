@@ -10,7 +10,7 @@ async function bootstrap() {
 
   const app = createApp(env);
   const server = app.listen(env.PORT, () => {
-    logger.info({ port: env.PORT, env: env.NODE_ENV }, 'PrepPilot API server listening');
+    logger.info({ port: env.PORT, env: env.NODE_ENV }, 'Prepio API server listening');
   });
 
   const shutdown = (signal: string) => {
@@ -31,6 +31,6 @@ async function bootstrap() {
 }
 
 bootstrap().catch((error: unknown) => {
-  logger.fatal({ err: error }, 'Failed to start PrepPilot API');
+  logger.fatal({ err: error }, 'Failed to start Prepio API');
   process.exit(1);
 });

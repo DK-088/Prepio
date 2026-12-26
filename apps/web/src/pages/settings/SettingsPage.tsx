@@ -11,7 +11,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import type { ColorPaletteId, ThemePreference } from '@preppilot/shared-types';
+import type { ColorPaletteId, ThemePreference } from '@prepio/shared-types';
 import { Check, Monitor, Moon, Sun } from 'lucide-react';
 import { useAuthStore } from '../../app/store/authStore';
 import { snackbar } from '../../app/store/snackbarStore';

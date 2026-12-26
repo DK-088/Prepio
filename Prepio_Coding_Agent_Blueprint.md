@@ -1,8 +1,8 @@
-# PrepPilot --- Coding Agent Implementation Specification
+# Prepio --- Coding Agent Implementation Specification
 
 **Document type:** Product requirements, architecture, data model, API
 contract, implementation roadmap and acceptance criteria\
-**Project:** PrepPilot\
+**Project:** Prepio\
 **Version:** 1.0\
 **Status:** Approved baseline\
 **Primary goal:** Build a personal interview-preparation platform that
@@ -12,7 +12,7 @@ is self-paced, content-driven and SaaS-ready.
 
 ## 1. Instructions to the Coding Agent
 
-You are implementing **PrepPilot**, a developer learning and interview
+You are implementing **Prepio**, a developer learning and interview
 preparation platform.
 
 Follow these rules throughout implementation:
@@ -67,7 +67,7 @@ For each phase:
 
 ### 2.1 Product description
 
-PrepPilot is a personal interview-preparation and developer-learning
+Prepio is a personal interview-preparation and developer-learning
 workspace. It combines:
 
 -   Structured learning roadmaps.
@@ -282,7 +282,7 @@ Express REST API (/api/v1)
 Use a monorepo:
 
 ``` text
-preppilot/
+prepio/
 ├── apps/
 │   ├── web/
 │   │   ├── public/
@@ -2100,7 +2100,7 @@ Example `.env.example` for the API:
 NODE_ENV=development
 PORT=5000
 
-MONGODB_URI=mongodb://127.0.0.1:27017/preppilot
+MONGODB_URI=mongodb://127.0.0.1:27017/prepio
 
 CLIENT_URL=http://localhost:5173
 
@@ -2314,5 +2314,5 @@ The completed first milestone must demonstrate:
 **Register → Login → Dashboard → DSA Roadmap → Arrays → Lesson loaded
 from MongoDB.**
 
-This is the foundation on which the remaining PrepPilot features will be
+This is the foundation on which the remaining Prepio features will be
 built.

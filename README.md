@@ -1,10 +1,10 @@
-# PrepPilot
+# Prepio
 
 Personal, self-paced interview-preparation and developer-learning workspace built as an `npm` workspaces monorepo (`React` + `Vite` + `TypeScript` + `MUI` + `Express` + `Mongoose` + `MongoDB`).
 
 ## Documentation
 
-- Blueprint: [PrepPilot_Coding_Agent_Blueprint.md](./PrepPilot_Coding_Agent_Blueprint.md)
+- Blueprint: [Prepio_Coding_Agent_Blueprint.md](./Prepio_Coding_Agent_Blueprint.md)
 - Phase Plans: [docs/phases/README.md](./docs/phases/README.md)
 - UI Design System (Light & Dark): [docs/ui-consistency.md](./docs/ui-consistency.md)
 - Implementation Status: [docs/implementation-status.md](./docs/implementation-status.md)
@@ -12,7 +12,7 @@ Personal, self-paced interview-preparation and developer-learning workspace buil
 ## Repository Structure
 
 ```text
-preppilot/
+prepio/
 ├── apps/
 │   ├── api/                 # Express + TypeScript + Mongoose REST API (/api/v1)
 │   └── web/                 # React + Vite + TypeScript + MUI frontend

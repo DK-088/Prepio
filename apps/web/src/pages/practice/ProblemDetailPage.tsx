@@ -12,7 +12,7 @@ import {
   Tabs,
   Typography,
 } from '@mui/material';
-import type { SubmissionDTO } from '@preppilot/shared-types';
+import type { SubmissionDTO } from '@prepio/shared-types';
 import { ArrowLeft, Play, Send } from 'lucide-react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import { snackbar } from '../../app/store/snackbarStore';

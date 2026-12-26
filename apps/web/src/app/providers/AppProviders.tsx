@@ -3,7 +3,7 @@ import { CssBaseline, ThemeProvider } from '@mui/material';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
 import { GlobalSnackbar } from '../../components/common/GlobalSnackbar';
-import { createPrepPilotTheme } from '../../styles/theme';
+import { createPrepioTheme } from '../../styles/theme';
 import { useThemeStore } from '../store/themeStore';
 
 const queryClient = new QueryClient({
@@ -30,7 +30,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   }, [syncSystemMode]);
 
   const theme = useMemo(
-    () => createPrepPilotTheme(resolvedMode, colorPalette),
+    () => createPrepioTheme(resolvedMode, colorPalette),
     [resolvedMode, colorPalette],
   );
 

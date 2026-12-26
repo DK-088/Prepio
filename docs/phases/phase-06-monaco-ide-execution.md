@@ -96,7 +96,7 @@ All require `requireAuth` and ownership scoping.
   - Provider timeout/5xx returns normalized `EXECUTION_PROVIDER_ERROR` without exposing credentials.
   - `NODE_ENV=production` + `EXECUTION_PROVIDER=mock` fails startup validation.
 - **Manual/provider check:**
-  - Run `console.log("Hello PrepPilot")` and a stdin-reading JS program via configured Judge0 instance; confirm output, runtime, and memory metrics render as plain text.
+  - Run `console.log("Hello Prepio")` and a stdin-reading JS program via configured Judge0 instance; confirm output, runtime, and memory metrics render as plain text.
 
 ## 9. Acceptance Criteria (Definition of Done)
 

@@ -6,7 +6,7 @@ import {
   startStudySessionSchema,
   stopStudySessionSchema,
   updateCalendarTaskSchema,
-} from '@preppilot/validation';
+} from '@prepio/validation';
 import { requireAuth } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import {

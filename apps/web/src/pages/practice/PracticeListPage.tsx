@@ -18,7 +18,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import type { ProblemDifficulty, UserProblemStatus } from '@preppilot/shared-types';
+import type { ProblemDifficulty, UserProblemStatus } from '@prepio/shared-types';
 import { Code2, Eye, Search } from 'lucide-react';
 import { Link as RouterLink } from 'react-router-dom';
 import { useProblems } from '../../services/problemsApi';

@@ -1,4 +1,4 @@
-# PrepPilot — Implementation Status
+# Prepio — Implementation Status
 
 > Updated after every completed phase. See [docs/phases/README.md](./phases/README.md) for the full roadmap.
 

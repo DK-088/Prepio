@@ -10,7 +10,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import type { GlobalSearchResultDTO } from '@preppilot/shared-types';
+import type { GlobalSearchResultDTO } from '@prepio/shared-types';
 import { Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { dashboardApi } from '../../services/dashboardApi';
