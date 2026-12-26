@@ -17,7 +17,6 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../app/store/authStore';
 import { snackbar } from '../../app/store/snackbarStore';
 import { useThemeStore } from '../../app/store/themeStore';
-import { PrepioLogo } from '../../components/common/PrepioLogo';
 import { ApiClientError } from '../../services/apiClient';
 import { authApi } from '../../services/authApi';
 
@@ -110,7 +109,31 @@ export function RegisterPage() {
         <CardContent>
           <Stack spacing={3} component="form" onSubmit={handleSubmit} noValidate>
             <Stack spacing={1} alignItems="center" textAlign="center">
-              <PrepioLogo size={42} radius={12} />
+              <Box
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '14px',
+                  overflow: 'hidden',
+                  px: resolvedMode === 'dark' ? 1.5 : 0,
+                  py: resolvedMode === 'dark' ? 0.75 : 0,
+                  backgroundColor: resolvedMode === 'dark' ? 'white' : 'transparent',
+                }}
+              >
+                <Box
+                  component="img"
+                  src="/prepio-logo.jpg"
+                  alt="Prepio — Learn, Practice, Excel"
+                  sx={{
+                    width: 190,
+                    maxWidth: '100%',
+                    height: 'auto',
+                    display: 'block',
+                    mixBlendMode: resolvedMode === 'light' ? 'multiply' : 'normal',
+                  }}
+                />
+              </Box>
               <Typography variant="h1" sx={{ fontSize: '1.4rem' }}>
                 Create your account
               </Typography>
